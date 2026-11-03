@@ -105,32 +105,34 @@
 
         <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
           <div
-            class="relative overflow-hidden rounded-3xl shadow-2xl z-10 hover:scale-105 transition-transform duration-500"
+            class="relative overflow-hidden rounded-3xl shadow-2xl z-10 bg-white"
           >
             <img
-              src="/img/mei_final.png"
+              src="/img/irkomm.png"
               alt="Delta Tools - Profesionalni alati za farbanje i građevinske radove"
-              class="w-full h-[280px] sm:h-[360px] md:h-[500px] object-cover"
+              class="w-full h-[220px] sm:h-[320px] md:h-[500px] object-contain object-center"
             />
           </div>
           <div class="space-y-6">
-            <h3 class="text-3xl font-bold text-black">Distributer Meiji Japan</h3>
+            <h3 class="text-3xl font-bold text-black">Distributer Irkom</h3>
             <p class="text-gray-600 leading-relaxed">
-              Sa zadovoljstvom objavljujemo da smo postali distributer za Bosnu I Hercegovinu  Meiji Japan. Molimo vas da posjetite meijiair.co.jp/en/ .
-              Posebno smo uzbuđeni što predstavljamo naš prvi proizvod, pištolj za lakiranje Finer Core MMFT.
+              Irkom kroz svoju liniju Ultra Professional predstavlja sinonim za pouzdanost i vrhunski kvalitet u svijetu industrijskih boja i lakova. 
+              Sa dugogodišnjim iskustvom i kontinuiranim ulaganjem u razvoj, Irkom nudi proizvode koji odgovaraju najvišim 
+              standardima moderne industrije. Njihova rješenja su osmišljena da pruže dugotrajnu zaštitu, 
+              estetski vrhunsku završnicu i maksimalnu efikasnost u različitim uslovima primjene.
             </p>
             <p class="text-gray-600 leading-relaxed">
-              Tehnologija visoke atomizacije MMFT
-              Otkako smo uspjeli proizvesti prvi pištolj za lakiranje na prvoj japanskoj mašini prije otprilike 100 godina,
-              Nastavili smo razvijati tehnologije za opremu za farbanje sve do danas.
-              Koristeći znanje koje smo razvijali tokom godina, usvojili smo upravljanje ravnim uzorkom (standardna specifikacija
-              za CORE) koji minimizira neravnine optimalnim pozicioniranjem sekundarnih otvora pištolja za prskanje, povećavajući otvore,
-              i raspoređujući ih pod određenim uglom.
-              Pored toga, usvojili smo jedinstvenu tehnologiju visoke atomizacije naše kompanije MMFT (Meiji Micros Fine Technology) koja
-              ubrzava atomizaciju pod niskim pritiskom kontrolisanjem vazduha na više nivoa, efikasno ga dovodeći do otvora,
-              i atomiziranjem kroz tanko oblikovanu strukturu.
+              Kao distributer, Irkom omogućava pristup širokom spektru profesionalnih premaza prilagođenih potrebama građevinskog 
+              i industrijskog sektora. Njihov portfolio obuhvata visokokvalitetne boje, lakove i zaštitne premaze koji osiguravaju 
+              dugotrajnost i otpornost površina. Saradnjom s Irkomom, naša firma dobija pouzdanog partnera koji doprinosi unapređenju 
+              kvaliteta izvedenih radova i podizanju standarda u svakom projektu.
             </p>
-            
+            <router-link
+              to="/premazi"
+              class="inline-block bg-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-105 hover:bg-gray-800 hover:shadow-lg"
+            >
+              Pogledajte Irkom ponudu
+            </router-link>
           </div>
         </div>
 
@@ -279,28 +281,32 @@
 
         <div class="grid md:grid-cols-2 gap-12 items-center mt-20">
           <div
-            class="relative overflow-hidden rounded-3xl shadow-2xl z-10 bg-white"
+            class="relative overflow-hidden rounded-3xl shadow-2xl z-10 hover:scale-105 transition-transform duration-500"
           >
             <img
-              src="/img/irkomm.png"
+              src="/img/mei_final.png"
               alt="Delta Tools - Profesionalni alati za farbanje i građevinske radove"
-              class="w-full h-[220px] sm:h-[320px] md:h-[500px] object-contain object-center"
+              class="w-full h-[280px] sm:h-[360px] md:h-[500px] object-cover"
             />
           </div>
           <div class="space-y-6">
-            <h3 class="text-3xl font-bold text-black">Distributer Irkom</h3>
+            <h3 class="text-3xl font-bold text-black">Distributer Meiji Japan</h3>
             <p class="text-gray-600 leading-relaxed">
-              Irkom kroz svoju liniju Ultra Professional predstavlja sinonim za pouzdanost i vrhunski kvalitet u svijetu industrijskih boja i lakova. 
-              Sa dugogodišnjim iskustvom i kontinuiranim ulaganjem u razvoj, Irkom nudi proizvode koji odgovaraju najvišim 
-              standardima moderne industrije. Njihova rješenja su osmišljena da pruže dugotrajnu zaštitu, 
-              estetski vrhunsku završnicu i maksimalnu efikasnost u različitim uslovima primjene.
+              Sa zadovoljstvom objavljujemo da smo postali distributer za Bosnu I Hercegovinu  Meiji Japan. Molimo vas da posjetite meijiair.co.jp/en/ .
+              Posebno smo uzbuđeni što predstavljamo naš prvi proizvod, pištolj za lakiranje Finer Core MMFT.
             </p>
             <p class="text-gray-600 leading-relaxed">
-              Kao distributer, Irkom omogućava pristup širokom spektru profesionalnih premaza prilagođenih potrebama građevinskog 
-              i industrijskog sektora. Njihov portfolio obuhvata visokokvalitetne boje, lakove i zaštitne premaze koji osiguravaju 
-              dugotrajnost i otpornost površina. Saradnjom s Irkomom, naša firma dobija pouzdanog partnera koji doprinosi unapređenju 
-              kvaliteta izvedenih radova i podizanju standarda u svakom projektu.
+              Tehnologija visoke atomizacije MMFT
+              Otkako smo uspjeli proizvesti prvi pištolj za lakiranje na prvoj japanskoj mašini prije otprilike 100 godina,
+              Nastavili smo razvijati tehnologije za opremu za farbanje sve do danas.
+              Koristeći znanje koje smo razvijali tokom godina, usvojili smo upravljanje ravnim uzorkom (standardna specifikacija
+              za CORE) koji minimizira neravnine optimalnim pozicioniranjem sekundarnih otvora pištolja za prskanje, povećavajući otvore,
+              i raspoređujući ih pod određenim uglom.
+              Pored toga, usvojili smo jedinstvenu tehnologiju visoke atomizacije naše kompanije MMFT (Meiji Micros Fine Technology) koja
+              ubrzava atomizaciju pod niskim pritiskom kontrolisanjem vazduha na više nivoa, efikasno ga dovodeći do otvora,
+              i atomiziranjem kroz tanko oblikovanu strukturu.
             </p>
+            
           </div>
         </div>
         
@@ -640,7 +646,29 @@
           <div class="space-y-6">
             <h3 class="text-xl font-semibold text-white">Lokacija</h3>
             <div class="relative h-64 rounded-2xl overflow-hidden">
+              <div
+                v-if="!showMap"
+                class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gray-800 p-6 text-center"
+              >
+                <p class="text-gray-300">
+                  Dunavska 1C, Banja Luka, Bosna i Hercegovina
+                </p>
+                <button
+                  type="button"
+                  class="bg-white text-black font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-105 hover:bg-gray-200"
+                  @click="showMap = true"
+                >
+                  Prikaži mapu
+                </button>
+                <p class="text-gray-500 text-xs">
+                  Učitavanjem mape Google može postaviti kolačiće.
+                  <router-link to="/cookies-policy" class="underline hover:text-gray-300">
+                    Saznajte više
+                  </router-link>
+                </p>
+              </div>
               <iframe
+                v-else
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2721.1131134622647!2d17.213679176103714!3d44.78636117107093!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475e03a21e4adcd7%3A0x7c915d41037d0a4f!2z0JTRg9C90LDQstGB0LrQsCAxYywg0JHQsNGa0LAg0JvRg9C60LAgNzgwMDAsINCR0L7RgdC90LAg0Lgg0KXQtdGA0YbQtdCz0L7QstC40L3QsA!5e1!3m2!1ssr!2ssi!4v1742455014690!5m2!1ssr!2ssi"
                 class="absolute inset-0 w-full h-full"
                 style="border: 0"
@@ -667,6 +695,8 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
+
+const showMap = ref(false);
 
 const faqs = ref([
   {

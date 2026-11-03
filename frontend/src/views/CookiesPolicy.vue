@@ -11,61 +11,48 @@
             1. Šta su kolačići?
           </h2>
           <p class="text-muted leading-relaxed">
-            Kolačići su mala tekstualna fajlova koja se čuvaju na vašem uređaju
-            kada posetite našu web stranicu. Oni nam pomažu da poboljšamo vaše
-            iskustvo korišćenja sajta i razumemo kako posetitelji koriste našu
-            stranicu.
+            Kolačići (cookies) su male tekstualne datoteke koje web stranica
+            sačuva na vašem uređaju kada je posjetite. Koriste se, na primjer,
+            za pamćenje postavki ili praćenje posjeta.
           </p>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold mb-4 text-primary">
-            2. Kako koristimo kolačiće
+            2. Da li naša stranica koristi kolačiće?
           </h2>
-          <p class="text-muted leading-relaxed mb-4">Koristimo kolačiće za:</p>
-          <ul class="list-disc list-inside text-muted space-y-2 ml-4">
-            <li>Zapamtiti vaše postavke (npr. tema stranice)</li>
-            <li>Poboljšati funkcionalnost sajta</li>
-            <li>Analizirati korišćenje sajta</li>
-            <li>Osigurati sigurnost sajta</li>
-          </ul>
+          <p class="text-muted leading-relaxed">
+            Ne. Naša stranica ne postavlja kolačiće na vaš uređaj. Ne koristimo
+            kolačiće za reklamiranje, praćenje ni personalizaciju.
+          </p>
+          <p class="text-muted leading-relaxed mt-4">
+            Za statistiku posjeta koristimo Vercel Web Analytics, koji radi bez
+            kolačića i prikuplja samo anonimne podatke (posjećene stranice,
+            država, tip uređaja i pregledača). Više o tome možete pročitati u
+            našoj
+            <router-link to="/privacy-policy" class="text-yellow-500 hover:underline"
+              >politici privatnosti</router-link
+            >.
+          </p>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold mb-4 text-primary">
-            3. Vrste kolačića
+            3. Google Maps
           </h2>
-          <div class="space-y-4">
-            <div>
-              <h3 class="text-xl font-semibold mb-2 text-primary">
-                Neophodni kolačići
-              </h3>
-              <p class="text-muted leading-relaxed">
-                Ovi kolačići su neophodni za rad sajta i ne mogu se isključiti.
-                Oni se obično postavljaju kao odgovor na vaše akcije kao što su
-                postavke privatnosti, prijava ili popunjavanje formulara.
-              </p>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold mb-2 text-primary">
-                Funkcionalni kolačići
-              </h3>
-              <p class="text-muted leading-relaxed">
-                Ovi kolačići omogućavaju sajtu da zapamti vaše izbore (npr.
-                jezik, tema) i pružaju poboljšane, personalizovane funkcije.
-              </p>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold mb-2 text-primary">
-                Analitički kolačići
-              </h3>
-              <p class="text-muted leading-relaxed">
-                Ovi kolačići nam pomažu da razumemo kako posetitelji koriste
-                našu stranicu, tako što prikupljaju i prijavljuju anonimne
-                informacije.
-              </p>
-            </div>
-          </div>
+          <p class="text-muted leading-relaxed">
+            Mapa naše lokacije na početnoj stranici se ne učitava automatski.
+            Tek kada kliknete na "Prikaži mapu", učitava se Google Maps, a
+            Google tada može postaviti svoje kolačiće. Više informacija možete
+            pronaći u
+            <a
+              href="https://policies.google.com/technologies/cookies"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-yellow-500 hover:underline"
+              >Googleovoj politici kolačića</a
+            >. Ako ne želite te kolačiće, jednostavno nemojte učitavati mapu.
+          </p>
         </section>
 
         <section>
@@ -73,55 +60,40 @@
             4. Upravljanje kolačićima
           </h2>
           <p class="text-muted leading-relaxed">
-            Većina web pregledača automatski prihvata kolačiće, ali možete
-            prilagoditi svoje postavke pregledača da odbijete kolačiće ili da
-            vas obaveste kada se kolačić šalje. Imajte na umu da odbijanje
-            kolačića može uticati na funkcionalnost našeg sajta.
+            Kolačiće možete u bilo kom trenutku pregledati i obrisati u
+            postavkama svog web pregledača, ili podesiti pregledač da ih
+            blokira.
           </p>
         </section>
 
         <section>
-          <h2 class="text-2xl font-bold mb-4 text-primary">
-            5. Kolačići trećih strana
-          </h2>
-          <p class="text-muted leading-relaxed">
-            Na našem sajtu možemo koristiti servise trećih strana koje takođe
-            postavljaju kolačiće na vašem uređaju. Ovi kolačići se koriste za
-            analitiku i reklamiranje. Ne kontrolišemo kolačiće trećih strana i
-            preporučujemo vam da pročitate politiku privatnosti tih stranica.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold mb-4 text-primary">6. Kontakt</h2>
+          <h2 class="text-2xl font-bold mb-4 text-primary">5. Kontakt</h2>
           <p class="text-muted leading-relaxed">
             Ako imate pitanja o našoj politici kolačića, kontaktirajte nas:
           </p>
           <p class="text-muted mt-4">
             Email:
             <a
-              href="mailto:info@deltatools.rs"
+              href="mailto:office.deltatools@gmail.com"
               class="text-yellow-500 hover:underline"
-              >info@deltatools.rs</a
+              >office.deltatools@gmail.com</a
             ><br />
             Telefon:
-            <a href="tel:+381111234567" class="text-yellow-500 hover:underline"
-              >+381 11 123 4567</a
+            <a href="tel:+38765515155" class="text-yellow-500 hover:underline"
+              >+387 65 515 155</a
             >
           </p>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold mb-4 text-primary">
-            7. Promene politike
+            6. Izmjene politike
           </h2>
           <p class="text-muted leading-relaxed">
-            Možemo povremeno ažurirati ovu politiku kolačića. Sve promene će
-            biti objavljene na ovoj stranici.
+            Ovu politiku kolačića možemo povremeno ažurirati. Sve izmjene biće
+            objavljene na ovoj stranici.
           </p>
-          <p class="text-muted mt-4">
-            Poslednja izmena: {{ new Date().toLocaleDateString("sr-RS") }}
-          </p>
+          <p class="text-muted mt-4">Posljednja izmjena: 3. 11. 2026.</p>
         </section>
 
         <div class="pt-6">

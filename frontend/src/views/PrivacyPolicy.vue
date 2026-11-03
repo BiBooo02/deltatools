@@ -7,11 +7,12 @@
 
       <div class="glass-effect p-8 rounded-3xl space-y-6">
         <section>
-          <h2 class="text-2xl font-bold mb-4 text-primary">1. Uvod</h2>
+          <h2 class="text-2xl font-bold mb-4 text-primary">1. Ko smo mi</h2>
           <p class="text-muted leading-relaxed">
-            Delta Tools d.o.o. ("mi", "nas", "naš") poštuje vašu privatnost i
-            obaveštava vas o načinu na koji prikupljamo, koristimo i štitimo
-            vaše lične podatke kada koristite našu web stranicu.
+            Rukovalac podacima je Delta Tools d.o.o., Dunavska 1C, Banja Luka,
+            Bosna i Hercegovina ("mi", "nas", "naš"). Ova politika objašnjava
+            koje podatke prikupljamo kada posjetite našu web stranicu, zašto ih
+            prikupljamo i koja su vaša prava.
           </p>
         </section>
 
@@ -19,47 +20,78 @@
           <h2 class="text-2xl font-bold mb-4 text-primary">
             2. Podaci koje prikupljamo
           </h2>
-          <p class="text-muted leading-relaxed mb-4">
-            Prikupljamo sledeće vrste podataka:
-          </p>
-          <ul class="list-disc list-inside text-muted space-y-2 ml-4">
-            <li>Kontakt podaci (ime, email, telefon)</li>
-            <li>Informacije o korišćenju sajta</li>
-            <li>Tehnički podaci (IP adresa, tip pregledača)</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 class="text-2xl font-bold mb-4 text-primary">
-            3. Kako koristimo vaše podatke
-          </h2>
           <p class="text-muted leading-relaxed">
-            Vaše lične podatke koristimo isključivo za:
+            Naša stranica nema kontakt formu, registraciju ni online kupovinu.
+            Podatke prikupljamo samo u sljedećim slučajevima:
           </p>
           <ul class="list-disc list-inside text-muted space-y-2 ml-4 mt-4">
-            <li>Obradu vaših upita i zahteva</li>
-            <li>Poboljšanje naših usluga</li>
-            <li>Komunikaciju sa vama</li>
+            <li>
+              <strong>Kada nas kontaktirate</strong> putem emaila ili telefona
+              – vaše ime, email adresu, broj telefona i sadržaj poruke.
+            </li>
+            <li>
+              <strong>Statistika posjeta</strong> – koristimo Vercel Web
+              Analytics, koji bilježi anonimne podatke o posjetama (posjećene
+              stranice, država, tip uređaja i pregledača). Ovaj servis ne koristi
+              kolačiće i ne omogućava nam da vas lično identifikujemo.
+            </li>
+            <li>
+              <strong>Tehnički podaci</strong> – naš hosting provajder (Vercel)
+              može privremeno bilježiti tehničke podatke kao što su IP adresa i
+              tip pregledača, radi sigurnosti i ispravnog rada stranice.
+            </li>
           </ul>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold mb-4 text-primary">
-            4. Podela podataka
+            3. Zašto koristimo vaše podatke
           </h2>
-          <p class="text-muted leading-relaxed">
-            Ne prodajemo, ne iznajmljujemo niti na bilo koji način delimo vaše
-            lične podatke sa trećim stranama, osim kada je to neophodno za
-            pružanje naših usluga ili kada to zahteva zakon.
+          <ul class="list-disc list-inside text-muted space-y-2 ml-4 mt-4">
+            <li>Da odgovorimo na vaše upite i zahtjeve</li>
+            <li>Da pratimo posjećenost i poboljšamo stranicu</li>
+            <li>Da osiguramo sigurnost i ispravan rad stranice</li>
+          </ul>
+          <p class="text-muted leading-relaxed mt-4">
+            Vaše podatke ne prodajemo, ne iznajmljujemo i ne koristimo za
+            reklamiranje.
           </p>
         </section>
 
         <section>
-          <h2 class="text-2xl font-bold mb-4 text-primary">5. Bezbednost</h2>
+          <h2 class="text-2xl font-bold mb-4 text-primary">
+            4. Treće strane
+          </h2>
           <p class="text-muted leading-relaxed">
-            Primenjujemo odgovarajuće tehničke i organizacione mere zaštite da
-            bismo zaštitili vaše lične podatke od neovlašćenog pristupa, gubitka
-            ili uništenja.
+            Podatke dijelimo samo sa servisima koji su potrebni za rad
+            stranice:
+          </p>
+          <ul class="list-disc list-inside text-muted space-y-2 ml-4 mt-4">
+            <li><strong>Vercel</strong> – hosting stranice i statistika posjeta</li>
+            <li><strong>Google</strong> – email (Gmail) koji koristimo za komunikaciju</li>
+            <li>
+              <strong>Google Maps</strong> – mapa lokacije se učitava samo ako
+              kliknete na "Prikaži mapu". Tada Google može prikupljati podatke
+              u skladu sa svojom
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-yellow-500 hover:underline"
+                >politikom privatnosti</a
+              >.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold mb-4 text-primary">5. Čuvanje podataka</h2>
+          <p class="text-muted leading-relaxed">
+            Podatke iz vaših poruka čuvamo onoliko dugo koliko je potrebno da
+            odgovorimo na upit i završimo saradnju, ili koliko to zahtijeva
+            zakon. Primjenjujemo odgovarajuće tehničke i organizacione mjere
+            kako bismo ih zaštitili od neovlaštenog pristupa, gubitka ili
+            uništenja.
           </p>
         </section>
 
@@ -67,44 +99,47 @@
           <h2 class="text-2xl font-bold mb-4 text-primary">6. Vaša prava</h2>
           <p class="text-muted leading-relaxed">Imate pravo da:</p>
           <ul class="list-disc list-inside text-muted space-y-2 ml-4 mt-4">
-            <li>Zatražite pristup vašim ličnim podacima</li>
-            <li>Zatražite ispravku neispravnih podataka</li>
-            <li>Zatražite brisanje vaših podataka</li>
-            <li>Usprotivite se obradi podataka</li>
+            <li>Zatražite pristup svojim ličnim podacima</li>
+            <li>Zatražite ispravku netačnih podataka</li>
+            <li>Zatražite brisanje svojih podataka</li>
+            <li>Uložite prigovor na obradu podataka</li>
           </ul>
+          <p class="text-muted leading-relaxed mt-4">
+            Ako smatrate da su vaša prava povrijeđena, možete podnijeti žalbu
+            Agenciji za zaštitu ličnih podataka u Bosni i Hercegovini.
+          </p>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold mb-4 text-primary">7. Kontakt</h2>
           <p class="text-muted leading-relaxed">
-            Za pitanja u vezi sa ovom politikom privatnosti, kontaktirajte nas
-            na:
+            Za pitanja u vezi sa ovom politikom privatnosti ili za ostvarivanje
+            svojih prava, kontaktirajte nas:
           </p>
           <p class="text-muted mt-4">
             Email:
             <a
-              href="mailto:info@deltatools.rs"
+              href="mailto:office.deltatools@gmail.com"
               class="text-yellow-500 hover:underline"
-              >info@deltatools.rs</a
+              >office.deltatools@gmail.com</a
             ><br />
             Telefon:
-            <a href="tel:+381111234567" class="text-yellow-500 hover:underline"
-              >+381 11 123 4567</a
-            >
+            <a href="tel:+38765515155" class="text-yellow-500 hover:underline"
+              >+387 65 515 155</a
+            ><br />
+            Adresa: Dunavska 1C, Banja Luka, Bosna i Hercegovina
           </p>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold mb-4 text-primary">
-            8. Promene politike
+            8. Izmjene politike
           </h2>
           <p class="text-muted leading-relaxed">
-            Zadržavamo pravo da menjamo ovu politiku privatnosti. Sve promene će
-            biti objavljene na ovoj stranici.
+            Ovu politiku privatnosti možemo povremeno ažurirati. Sve izmjene
+            biće objavljene na ovoj stranici.
           </p>
-          <p class="text-muted mt-4">
-            Poslednja izmena: {{ new Date().toLocaleDateString("sr-RS") }}
-          </p>
+          <p class="text-muted mt-4">Posljednja izmjena: 3. 11. 2026.</p>
         </section>
 
         <div class="pt-6">

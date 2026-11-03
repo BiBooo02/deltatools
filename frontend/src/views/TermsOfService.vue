@@ -92,21 +92,19 @@
           <p class="text-muted mt-4">
             Email:
             <a
-              href="mailto:info@deltatools.rs"
+              href="mailto:office.deltatools@gmail.com"
               class="text-yellow-500 hover:underline"
-              >info@deltatools.rs</a
+              >office.deltatools@gmail.com</a
             ><br />
             Telefon:
-            <a href="tel:+381111234567" class="text-yellow-500 hover:underline"
-              >+381 11 123 4567</a
+            <a href="tel:+38765515155" class="text-yellow-500 hover:underline"
+              >+387 65 515 155</a
             >
           </p>
         </section>
 
         <section>
-          <p class="text-muted">
-            Poslednja izmena: {{ new Date().toLocaleDateString("sr-RS") }}
-          </p>
+          <p class="text-muted">Poslednja izmena: 3. 11. 2026.</p>
         </section>
 
         <div class="pt-6">
