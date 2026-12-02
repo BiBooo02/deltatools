@@ -7,6 +7,8 @@ const rateLimit = require("express-rate-limit");
 const mongoose = require("mongoose");
 const Products = require("./models/Product");
 const Akcija = require("./models/Akcija");
+const Session = require("./models/Session");
+const crypto = require("crypto");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -40,16 +42,31 @@ const loginLimiter = rateLimit({
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
-// Session management (simple in-memory for demo, use Redis in production)
-const sessions = new Map();
+// Session tokens are stored hashed in MongoDB (see models/Session.js)
+const hashToken = (token) =>
+  crypto.createHash("sha256").update(token).digest("hex");
+const getToken = (req) => req.headers.authorization?.replace("Bearer ", "");
 
 // Middleware to check if user is authenticated
-const requireAuth = (req, res, next) => {
-  const sessionId = req.headers.authorization?.replace("Bearer ", "");
-  if (!sessionId || !sessions.has(sessionId)) {
-    return res.status(401).json({ error: "Unauthorized" });
+const requireAuth = async (req, res, next) => {
+  try {
+    const token = getToken(req);
+    // The age check covers the delay before MongoDB removes expired sessions
+    const minDate = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const valid =
+      token &&
+      (await Session.exists({
+        _id: hashToken(token),
+        createdAt: { $gt: minDate },
+      }));
+    if (!valid) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+    next();
+  } catch (error) {
+    console.error("Auth check error:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
-  next();
 };
 
 // Get or create products document
@@ -83,10 +100,7 @@ async function getProductsDocument() {
 
 // Generate session ID
 function generateSessionId() {
-  return (
-    Math.random().toString(36).substring(2, 15) +
-    Math.random().toString(36).substring(2, 15)
-  );
+  return crypto.randomBytes(32).toString("hex");
 }
 
 // Routes
@@ -101,10 +115,7 @@ app.post("/api/login", loginLimiter, async (req, res) => {
     }
 
     const sessionId = generateSessionId();
-    sessions.set(sessionId, {
-      username,
-      createdAt: Date.now(),
-    });
+    await Session.create({ _id: hashToken(sessionId) });
 
     res.json({
       success: true,
@@ -1016,12 +1027,14 @@ app.delete("/api/akcija", requireAuth, async (req, res) => {
 });
 
 // Logout
-app.post("/api/logout", requireAuth, (req, res) => {
-  const sessionId = req.headers.authorization?.replace("Bearer ", "");
-  if (sessionId) {
-    sessions.delete(sessionId);
+app.post("/api/logout", requireAuth, async (req, res) => {
+  try {
+    await Session.deleteOne({ _id: hashToken(getToken(req)) });
+    res.json({ success: true, message: "Logged out successfully" });
+  } catch (error) {
+    console.error("Logout error:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
-  res.json({ success: true, message: "Logged out successfully" });
 });
 
 // Health check endpoint
@@ -1087,13 +1100,3 @@ if (process.env.VERCEL !== "1") {
     );
   });
 }
-
-// Clean up old sessions every hour
-setInterval(() => {
-  const now = Date.now();
-  for (const [sessionId, session] of sessions.entries()) {
-    if (now - session.createdAt > 24 * 60 * 60 * 1000) {
-      sessions.delete(sessionId);
-    }
-  }
-}, 60 * 60 * 1000);
