@@ -26,10 +26,13 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    // A 401 from /login means wrong credentials (the form shows the error),
+    // and one from /logout means the session is already gone.
+    const isAuthCall = ["/login", "/logout"].includes(error.config?.url);
+    if (error.response?.status === 401 && !isAuthCall) {
       const authStore = useAuthStore();
       authStore.logout();
-      window.location.href = "/login";
+      window.location.href = "/admin/login";
     }
     return Promise.reject(error);
   }

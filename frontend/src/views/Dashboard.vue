@@ -938,7 +938,7 @@ async function handleAddPremaziSubcategory() {
 
 async function handleLogout() {
   await authStore.logout();
-  router.push("/login");
+  router.push("/admin/login");
 }
 
 const mainCategories = computed(() => {
