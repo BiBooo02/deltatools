@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import Home from "../views/Home.vue";
 import Products from "../views/Products.vue";
 import Premazi from "../views/Premazi.vue";
+import Akcija from "../views/Akcija.vue";
 import Login from "../views/Login.vue";
 import Dashboard from "../views/Dashboard.vue";
 import PrivacyPolicy from "../views/PrivacyPolicy.vue";
@@ -24,6 +25,11 @@ const routes = [
     path: "/premazi",
     name: "Premazi",
     component: Premazi,
+  },
+  {
+    path: "/akcija",
+    name: "Akcija",
+    component: Akcija,
   },
   {
     path: "/privacy-policy",

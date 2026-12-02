@@ -298,9 +298,21 @@
           </div>
         </div>
       </div>
+      <a
+        v-if="akcijaActive"
+        href="/akcija"
+        @click.prevent="router.push('/akcija')"
+        class="action-line"
+        aria-label="Pogledajte akciju"
+      >
+        <div class="action-marquee">
+          <span v-for="n in 24" :key="n" class="action-item">
+            🔥 AKCIJA <span class="action-sep">•</span>
+          </span>
+        </div>
+      </a>
     </nav>
 
-    <!-- Mobile Menu -->
     <!-- Mobile Menu -->
     <div
       v-if="route.path !== '/admin/dashboard'"
@@ -615,7 +627,24 @@ function keepDropdownOpen() {
   clearTimeout(dropdownTimeout.value);
 }
 
+const akcijaActive = ref(false);
+
+async function checkAkcija() {
+  try {
+    const res = await fetch("/api/akcija");
+    if (!res.ok) return;
+    const data = await res.json();
+    akcijaActive.value = !!(
+      data.aktivna &&
+      (data.naslov || data.tekst || (data.slike && data.slike.length))
+    );
+  } catch {
+    akcijaActive.value = false;
+  }
+}
+
 onMounted(() => {
+  checkAkcija();
   window.addEventListener("scroll", handleScroll);
   productsStore.loadProducts();
 });
@@ -694,6 +723,73 @@ body {
 
 .navbar a:hover {
   color: #333;
+}
+
+.navbar a.action-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #c0392b, #e74c3c, #c0392b);
+  background-size: 200% 100%;
+  animation: actionGlow 3s linear infinite;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  font-size: 0.9rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.navbar a.action-line::after {
+  display: none;
+}
+
+.navbar a.action-line:hover {
+  color: #ffeb3b;
+}
+
+.action-marquee {
+  display: inline-block;
+  animation: actionScroll 18s linear infinite;
+}
+
+.action-item {
+  display: inline-block;
+  padding: 0 1.25rem;
+  animation: actionPulse 1.2s ease-in-out infinite;
+}
+
+.action-sep {
+  margin-left: 2.5rem;
+  opacity: 0.7;
+}
+
+@keyframes actionScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes actionGlow {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes actionPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
 }
 
 .kontakt-btn {

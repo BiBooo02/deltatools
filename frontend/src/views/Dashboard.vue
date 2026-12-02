@@ -14,6 +14,8 @@
     </header>
 
     <div class="container mx-auto p-6">
+      <AkcijaEditor />
+
       <!-- Category Management Section -->
       <div class="bg-gray-800 rounded-xl p-6 mb-8">
         <h2 class="text-xl font-bold mb-4 text-white">
@@ -671,6 +673,7 @@ import { useRouter } from "vue-router";
 import { useAuthStore } from "../stores/auth";
 import { useProductsStore } from "../stores/products";
 import axios from "axios";
+import AkcijaEditor from "../components/AkcijaEditor.vue";
 
 const router = useRouter();
 const authStore = useAuthStore();

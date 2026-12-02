@@ -6,6 +6,7 @@ const bcrypt = require("bcrypt");
 const rateLimit = require("express-rate-limit");
 const mongoose = require("mongoose");
 const Products = require("./models/Product");
+const Akcija = require("./models/Akcija");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -946,6 +947,73 @@ app.post(
     }
   }
 );
+
+// AKCIJA (sale) page - public read
+app.get("/api/akcija", async (req, res) => {
+  try {
+    const akcija = await Akcija.findOne().lean();
+    if (!akcija || !akcija.aktivna) {
+      return res.json({ aktivna: false, naslov: "", tekst: "", slike: [] });
+    }
+    res.json(akcija);
+  } catch (error) {
+    console.error("Error getting akcija:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// AKCIJA - admin read. Returns the stored akcija even when it is inactive,
+// so the editor never loses its content.
+app.get("/api/admin/akcija", requireAuth, async (req, res) => {
+  try {
+    const akcija = await Akcija.findOne().lean();
+    res.json(akcija || { aktivna: true, naslov: "", tekst: "", slike: [] });
+  } catch (error) {
+    console.error("Error getting akcija:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// AKCIJA - admin save. Replaces the whole document, so old images are
+// deleted from the database and only the new ones are kept.
+app.put("/api/akcija", requireAuth, async (req, res) => {
+  try {
+    const { naslov = "", tekst = "", slike = [], aktivna = true } = req.body;
+
+    if (!Array.isArray(slike) || slike.length > 10) {
+      return res.status(400).json({ error: "Maksimalno 10 slika" });
+    }
+    const validImage = (s) =>
+      typeof s === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(s);
+    if (!slike.every(validImage)) {
+      return res.status(400).json({ error: "Neispravan format slike" });
+    }
+
+    await Akcija.deleteMany({});
+    const akcija = await Akcija.create({
+      naslov: String(naslov).slice(0, 200),
+      tekst: String(tekst).slice(0, 5000),
+      slike,
+      aktivna: !!aktivna,
+    });
+
+    res.json({ success: true, akcija });
+  } catch (error) {
+    console.error("Error saving akcija:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// AKCIJA - admin delete (removes everything incl. images)
+app.delete("/api/akcija", requireAuth, async (req, res) => {
+  try {
+    await Akcija.deleteMany({});
+    res.json({ success: true });
+  } catch (error) {
+    console.error("Error deleting akcija:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
 
 // Logout
 app.post("/api/logout", requireAuth, (req, res) => {
