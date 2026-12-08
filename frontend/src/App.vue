@@ -9,7 +9,7 @@
       <div class="navbar-inner container mx-auto px-4 md:px-6">
         <a href="/" @click.prevent="router.push('/')" class="logo-link">
           <img
-            src="/img/deltatoolslogo.png"
+            src="/img/logo-black.png"
             alt="Delta Tools Logo - Profesionalni alati za farbanje i građevinske radove u Bosni i Hercegovini"
           />
         </a>
@@ -460,6 +460,8 @@
     <!-- Main Content -->
     <router-view />
     
+    <ImagePreview />
+
     <!-- Vercel Web Analytics -->
     <Analytics />
   </div>
@@ -470,6 +472,7 @@ import { ref, onMounted, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { useProductsStore } from "./stores/products";
 import { Analytics } from "@vercel/analytics/vue";
+import ImagePreview from "./components/ImagePreview.vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -649,14 +652,14 @@ function chunkArray(array, size) {
 
 <style>
 .navbar {
-  background: var(--grain), var(--graphite);
-  color: var(--plaster-2);
+  background: #fff;
+  color: var(--ink);
   border-bottom: 3px solid var(--red);
   transition: box-shadow 0.3s ease;
 }
 
 .navbar-scrolled {
-  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35);
 }
 
 .navbar-inner {
@@ -670,7 +673,7 @@ function chunkArray(array, size) {
 
 .logo-link img {
   display: block;
-  height: 4.25rem;
+  height: 4.75rem;
   width: auto;
   transition: transform 0.25s ease;
 }
@@ -703,7 +706,7 @@ function chunkArray(array, size) {
   right: 0;
   bottom: 0;
   height: 4px;
-  background: var(--yellow);
+  background: var(--red);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;
@@ -720,7 +723,6 @@ function chunkArray(array, size) {
   white-space: nowrap;
   background: var(--red);
   color: #fff;
-  border-top: 2px solid var(--graphite);
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 1.2rem;
@@ -834,7 +836,7 @@ function chunkArray(array, size) {
 .hamburger span {
   width: 30px;
   height: 3px;
-  background: var(--yellow);
+  background: var(--graphite);
   transition: transform 0.25s, opacity 0.25s;
 }
 
@@ -858,8 +860,8 @@ function chunkArray(array, size) {
   bottom: 0;
   z-index: 40;
   overflow-y: auto;
-  background: var(--grain), var(--graphite);
-  color: var(--plaster-2);
+  background: #fff;
+  color: var(--ink);
   transform: translateX(-100%);
   visibility: hidden;
   transition: transform 0.3s ease, visibility 0.3s;
@@ -876,7 +878,7 @@ function chunkArray(array, size) {
 }
 
 .mobile-menu li {
-  border-bottom: 1px solid var(--graphite-3);
+  border-bottom: 1px solid var(--line);
 }
 
 .mobile-menu a,
@@ -898,7 +900,7 @@ function chunkArray(array, size) {
 
 .mobile-menu a:hover,
 .mobile-menu button:hover {
-  color: var(--yellow);
+  color: var(--red);
 }
 
 .mobile-menu a.show-all {
@@ -907,7 +909,7 @@ function chunkArray(array, size) {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: var(--red);
 }
 
 @media (min-width: 768px) {

@@ -7,6 +7,7 @@
         v-for="(src, i) in slike"
         :key="i"
         :src="src"
+        data-zoom="caption" tabindex="0"
         :alt="`${naslov || 'Akcija'} - slika ${i + 1}`"
         class="akcija-img"
       />

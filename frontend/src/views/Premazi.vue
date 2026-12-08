@@ -51,6 +51,7 @@
                     <div class="proizvod-slika">
                       <img
                         :src="product.slika"
+                        data-zoom="caption" tabindex="0"
                         :alt="product.naziv"
                         @error="handleImageError"
                       />
@@ -106,6 +107,7 @@
                     <div class="proizvod-slika">
                       <img
                         :src="product.slika"
+                        data-zoom="caption" tabindex="0"
                         :alt="product.naziv"
                         @error="handleImageError"
                       />

@@ -2,6 +2,13 @@
   <div>
     <!-- Hero Section -->
     <header class="hero surface-dark">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          src="https://thumbs.dreamstime.com/b/woodworking-machine-tools-factory-manufacturing-material-lumber-craft-construction-empty-warehouse-small-business-380656861.jpg"
+          alt=""
+        />
+      </div>
+
       <div class="hero-photo">
         <img
           src="/img/workers-6762542_1280.jpg"
@@ -83,7 +90,7 @@
             <img
               src="/img/irkomm.png"
               alt="Delta Tools - Profesionalni alati za farbanje i građevinske radove"
-              class="brand-contain"
+              class="brand-contain" data-zoom tabindex="0"
             />
           </div>
           <div class="brand-copy">
@@ -145,7 +152,7 @@
             <img
               src="/img/mimontt.jpg"
               alt="Delta Tools - Profesionalni tim koji koristi naše alate za građevinske radove"
-              class="brand-cover"
+              class="brand-cover" data-zoom tabindex="0"
             />
           </div>
         </div>
@@ -155,7 +162,7 @@
             <img
               src="/img/Titann.jpg"
               alt="Delta Tools - Profesionalni alati za farbanje i građevinske radove"
-              class="brand-contain"
+              class="brand-contain" data-zoom tabindex="0"
             />
           </div>
           <div class="brand-copy">
@@ -198,7 +205,7 @@
             <img
               src="/img/buddy.png"
               alt="Delta Tools - Profesionalni tim koji koristi naše alate za građevinske radove"
-              class="brand-cover"
+              class="brand-cover" data-zoom tabindex="0"
             />
           </div>
         </div>
@@ -208,7 +215,7 @@
             <img
               src="/img/dabell.jpg"
               alt="Delta Tools - Profesionalni alati za farbanje i građevinske radove"
-              class="brand-cover"
+              class="brand-cover" data-zoom tabindex="0"
             />
           </div>
           <div class="brand-copy">
@@ -250,7 +257,7 @@
             <img
               src="/img/etalonn.png"
               alt="Delta Tools - Profesionalni tim koji koristi naše alate za građevinske radove"
-              class="brand-cover"
+              class="brand-cover" data-zoom tabindex="0"
             />
           </div>
         </div>
@@ -260,7 +267,7 @@
             <img
               src="/img/mei_final.png"
               alt="Delta Tools - Profesionalni alati za farbanje i građevinske radove"
-              class="brand-cover"
+              class="brand-cover" data-zoom tabindex="0"
             />
           </div>
           <div class="brand-copy">
@@ -540,6 +547,30 @@
               kao i premium premaze za metal i drvo. Kvalitet kojem možete
               verovati.
             </p>
+            <div class="social">
+              <a
+                href="https://www.facebook.com/profile.php?id=61576441291154"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Delta Tools na Facebooku"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.8-.1-1.6-.2-2.4-.2-2.4 0-4 1.5-4 4.1v2H8v3.2h2.6V22H14V11.7h2.6l.4-3.2h-3z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/deltatools.ba/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Delta Tools na Instagramu"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <div class="space-y-6">
@@ -672,14 +703,14 @@ const swatches = [
   { name: "Građevinski alati", to: "/products", color: "#ffdd00", text: "#151a18" },
   { name: "Premazi za metal", to: "/premazi?material=metal", color: "#d81f17", text: "#ffffff" },
   { name: "Premazi za drvo", to: "/premazi?material=drvo", color: "#9a5b2c", text: "#ffffff" },
-  { name: "Svi premazi", to: "/premazi", color: "#1e6b55", text: "#ffffff" },
+  { name: "Svi premazi u našem asortimanu", to: "/premazi", color: "#1e6b55", text: "#ffffff" },
 ];
 
 const faqs = ref([
   {
-    question: "Kako odabrati pravi alat za moj projekat?",
+    question: "Kako odabrati pravi alat i materijale za moj projekat?",
     answer:
-      "Naši stručnjaci će vam pomoći da odaberete najbolji alat za vaš specifičan projekat. Kontaktirajte nas za besplatnu konsultaciju.",
+      "Naši stručnjaci će vam pomoći da odaberete najbolji alat i materijale za vaš specifičan projekat. Kontaktirajte nas za besplatnu konsultaciju.",
     isOpen: false,
   },
   {
@@ -754,6 +785,32 @@ onMounted(() => {
   overflow: hidden;
 }
 
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Blurred and darkened so the heading stays readable */
+.hero-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3px);
+  transform: scale(1.03);
+}
+
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(21, 26, 24, 0.86),
+    rgba(21, 26, 24, 0.6)
+  );
+}
+
 .hero-body {
   position: relative;
   z-index: 1;
@@ -783,6 +840,23 @@ onMounted(() => {
   font-size: 1.25rem;
   border-left: 5px solid var(--red);
   padding-left: 1.25rem;
+}
+
+/* Tablet and smaller: the title sits on one line across the full width.
+   4.65 is the width of "DELTA TOOLS" in em for the display font. */
+@media (max-width: 1023px) {
+  .hero-body {
+    max-width: none;
+    container-type: inline-size;
+  }
+  .hero-title {
+    font-size: calc(100cqw / 4.65);
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+  .hero-title span {
+    display: inline;
+  }
 }
 
 /* Photo cut to the roof angle of the logo */
@@ -1065,6 +1139,31 @@ onMounted(() => {
   .contact-grid {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.social {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--graphite-3);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.social a:hover {
+  background: var(--yellow);
+  color: var(--graphite);
+}
+
+.social svg {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .animate-on-scroll {
