@@ -1,17 +1,22 @@
 <template>
-  <div class="min-h-screen bg-white pt-20">
-    <div class="container mx-auto px-6 py-12">
-      <div class="text-center mb-12">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-black">
+  <div class="page">
+    <div class="surface-dark">
+      <div class="page-head container mx-auto px-6">
+        <p class="eyebrow mb-4">Katalog</p>
+        <h1 class="title-xl mb-4">
           Premazi
         </h1>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        <p class="text-lg max-w-xl opacity-80">
           Premium premazi za metal i drvo sa izuzetnom trajnošću
         </p>
       </div>
+      <div class="hazard"></div>
+    </div>
 
-      <div v-if="loading" class="text-center text-black">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto"></div>
+    <div class="container mx-auto px-6 py-12">
+
+      <div v-if="loading" class="text-center py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-red-600 mx-auto"></div>
         <p class="mt-4">Učitavanje proizvoda...</p>
       </div>
 
@@ -22,10 +27,10 @@
       <div v-else class="space-y-12">
         <template v-for="(material, materialKey) in filteredMaterials" :key="materialKey">
           <div class="kategorija">
-            <h2 class="text-3xl font-bold mb-8 text-black">
+            <h2>
               Premazi za {{ materialKey.charAt(0).toUpperCase() + materialKey.slice(1) }}
             </h2>
-            <p class="text-gray-600 mb-8">{{ material.opis }}</p>
+            <p class="mb-8 max-w-2xl">{{ material.opis }}</p>
 
             <template v-if="filteredSubcategories(materialKey)">
               <div
@@ -33,35 +38,35 @@
                 :key="categoryKey"
                 class="mb-8"
               >
-                <h3 class="text-2xl font-semibold mb-6 text-gray-800">
+                <h3 class="text-3xl font-extrabold uppercase mb-3">
                   {{ category.naziv }}
                 </h3>
-                <p class="text-gray-600 mb-6">{{ category.opis }}</p>
+                <p class="mb-6 max-w-2xl">{{ category.opis }}</p>
                 <div class="artikli">
                   <div
                     v-for="product in category.proizvodi"
                     :key="product.id"
-                    class="proizvod card-hover"
+                    class="proizvod"
                   >
-                    <div class="aspect-square mb-4 overflow-hidden rounded-lg bg-gray-100">
+                    <div class="proizvod-slika">
                       <img
                         :src="product.slika"
                         :alt="product.naziv"
-                        class="w-full h-full object-cover"
                         @error="handleImageError"
                       />
                     </div>
-                    <h4 class="text-lg font-semibold mb-2 text-black">
+                    <div class="proizvod-tijelo">
+                    <h4 class="proizvod-naziv">
                       {{ product.naziv }}
                     </h4>
-                    <div class="space-y-2 text-sm text-gray-600">
-                      <p><strong class="text-black">Tip:</strong> {{ product.tip }}</p>
-                      <p><strong class="text-black">Boja:</strong> {{ product.boja }}</p>
-                      <p v-if="product.temperatura">
-                        <strong class="text-black">Temperatura:</strong> {{ product.temperatura }}
+                    <div>
+                      <p class="spec"><strong>Tip:</strong> {{ product.tip }}</p>
+                      <p class="spec"><strong>Boja:</strong> {{ product.boja }}</p>
+                      <p v-if="product.temperatura" class="spec">
+                        <strong>Temperatura:</strong> {{ product.temperatura }}
                       </p>
                       <div v-if="product.svojstva && product.svojstva.length">
-                        <p><strong class="text-black">Svojstva:</strong></p>
+                        <p class="spec"><strong>Svojstva:</strong></p>
                         <ul class="list-disc list-inside ml-2">
                           <li v-for="svojstvo in product.svojstva" :key="svojstvo">
                             {{ svojstvo }}
@@ -69,13 +74,14 @@
                         </ul>
                       </div>
                       <div v-if="product.primenjuje_se && product.primenjuje_se.length">
-                        <p><strong class="text-black">Primenjuje se:</strong></p>
+                        <p class="spec"><strong>Primenjuje se:</strong></p>
                         <ul class="list-disc list-inside ml-2">
                           <li v-for="primenjuje in product.primenjuje_se" :key="primenjuje">
                             {{ primenjuje }}
                           </li>
                         </ul>
                       </div>
+                    </div>
                     </div>
                   </div>
                 </div>
@@ -87,35 +93,35 @@
                 :key="categoryKey"
                 class="mb-8"
               >
-                <h3 class="text-2xl font-semibold mb-6 text-gray-800">
+                <h3 class="text-3xl font-extrabold uppercase mb-3">
                   {{ category.naziv }}
                 </h3>
-                <p class="text-gray-600 mb-6">{{ category.opis }}</p>
+                <p class="mb-6 max-w-2xl">{{ category.opis }}</p>
                 <div class="artikli">
                   <div
                     v-for="product in category.proizvodi"
                     :key="product.id"
-                    class="proizvod card-hover"
+                    class="proizvod"
                   >
-                    <div class="aspect-square mb-4 overflow-hidden rounded-lg bg-gray-100">
+                    <div class="proizvod-slika">
                       <img
                         :src="product.slika"
                         :alt="product.naziv"
-                        class="w-full h-full object-cover"
                         @error="handleImageError"
                       />
                     </div>
-                    <h4 class="text-lg font-semibold mb-2 text-black">
+                    <div class="proizvod-tijelo">
+                    <h4 class="proizvod-naziv">
                       {{ product.naziv }}
                     </h4>
-                    <div class="space-y-2 text-sm text-gray-600">
-                      <p><strong class="text-black">Tip:</strong> {{ product.tip }}</p>
-                      <p><strong class="text-black">Boja:</strong> {{ product.boja }}</p>
-                      <p v-if="product.temperatura">
-                        <strong class="text-black">Temperatura:</strong> {{ product.temperatura }}
+                    <div>
+                      <p class="spec"><strong>Tip:</strong> {{ product.tip }}</p>
+                      <p class="spec"><strong>Boja:</strong> {{ product.boja }}</p>
+                      <p v-if="product.temperatura" class="spec">
+                        <strong>Temperatura:</strong> {{ product.temperatura }}
                       </p>
                       <div v-if="product.svojstva && product.svojstva.length">
-                        <p><strong class="text-black">Svojstva:</strong></p>
+                        <p class="spec"><strong>Svojstva:</strong></p>
                         <ul class="list-disc list-inside ml-2">
                           <li v-for="svojstvo in product.svojstva" :key="svojstvo">
                             {{ svojstvo }}
@@ -123,13 +129,14 @@
                         </ul>
                       </div>
                       <div v-if="product.primenjuje_se && product.primenjuje_se.length">
-                        <p><strong class="text-black">Primenjuje se:</strong></p>
+                        <p class="spec"><strong>Primenjuje se:</strong></p>
                         <ul class="list-disc list-inside ml-2">
                           <li v-for="primenjuje in product.primenjuje_se" :key="primenjuje">
                             {{ primenjuje }}
                           </li>
                         </ul>
                       </div>
+                    </div>
                     </div>
                   </div>
                 </div>
@@ -211,103 +218,3 @@ watch([selectedMaterial, selectedSubcategory], () => {
 }, { immediate: true });
 </script>
 
-<style scoped>
-.kategorija {
-  padding: 20px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  margin-bottom: 30px;
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.kategorija h2 {
-  border-left: 6px solid #000000;
-  padding-left: 10px;
-  color: #000000;
-  font-size: 24px;
-  margin-bottom: 20px;
-}
-
-.artikli {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-}
-
-.proizvod {
-  background: #ffffff;
-  border: 1px solid #333333;
-  border-radius: 12px;
-  padding: 20px;
-  transition: all 0.3s ease;
-}
-
-.proizvod:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-.proizvod img {
-  width: 100%;
-  height: 200px;
-  object-fit: contain;
-  border-radius: 8px;
-  margin-bottom: 15px;
-}
-
-.proizvod h3,
-.proizvod h4 {
-  margin: 10px 0;
-  font-size: 18px;
-  color: #000000;
-}
-
-.proizvod p {
-  margin: 8px 0;
-  font-size: 14px;
-  color: #6b7280;
-}
-
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-@media (max-width: 768px) {
-  .artikli {
-    grid-template-columns: 1fr;
-  }
-
-  .proizvod {
-    margin-bottom: 1rem;
-  }
-
-  .kategorija {
-    padding: 15px;
-  }
-
-  .kategorija h2 {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .proizvod {
-    padding: 15px;
-  }
-
-  .proizvod h3,
-  .proizvod h4 {
-    font-size: 16px;
-  }
-
-  .proizvod p {
-    font-size: 13px;
-  }
-}
-</style>

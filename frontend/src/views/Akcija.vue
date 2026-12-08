@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-white" style="padding-top: 190px; padding-bottom: 4rem">
-    <div class="container mx-auto px-6">
+  <div class="page pb-16">
+    <div class="container mx-auto px-6 pt-20">
       <p v-if="loading" class="text-center text-gray-500">Učitavanje...</p>
       <AkcijaContent
         v-else

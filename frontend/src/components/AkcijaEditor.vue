@@ -1,6 +1,6 @@
 <template>
-  <div class="bg-gray-800 rounded-xl p-6 mb-8">
-    <h2 class="text-xl font-bold mb-4 text-white">AKCIJA (stranica akcije)</h2>
+  <div class="panel">
+    <h2 class="panel-title">AKCIJA (stranica akcije)</h2>
 
     <div class="grid lg:grid-cols-2 gap-6">
       <!-- Editor -->
@@ -10,18 +10,18 @@
           type="text"
           maxlength="200"
           placeholder="Naslov akcije"
-          class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+          class="field"
         />
         <textarea
           v-model="form.tekst"
           rows="6"
           maxlength="5000"
           placeholder="Tekst akcije (opis, cijene, trajanje...)"
-          class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+          class="field"
         ></textarea>
 
         <div>
-          <label class="block text-sm text-gray-300 mb-2">
+          <label class="field-label">
             Slike (max 10). Automatski se smanjuju radi uštede memorije.
           </label>
           <input
@@ -54,14 +54,14 @@
           <button
             type="submit"
             :disabled="saving || !loaded"
-            class="px-6 py-2 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 disabled:opacity-50"
+            class="btn"
           >
             {{ saving ? "Čuvanje..." : "Sačuvaj akciju" }}
           </button>
           <button
             type="button"
             @click="remove"
-            class="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+            class="btn btn-red"
           >
             Obriši akciju
           </button>
@@ -77,8 +77,8 @@
 
       <!-- Live preview -->
       <div>
-        <h3 class="text-lg font-semibold text-yellow-400 mb-2">Pregled</h3>
-        <div class="bg-white rounded-lg p-4 text-gray-800 overflow-auto" style="max-height: 600px">
+        <h3 class="panel-sub mb-2">Pregled</h3>
+        <div class="surface-light p-4 text-gray-900 overflow-auto" style="max-height: 600px">
           <AkcijaContent
             :naslov="form.naslov"
             :tekst="form.tekst"

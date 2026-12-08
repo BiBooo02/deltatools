@@ -1,31 +1,40 @@
 <template>
-  <div class="min-h-screen bg-gray-900">
+  <div class="admin surface-dark">
     <!-- Header -->
-    <header class="bg-gray-800 p-4 shadow-lg">
-      <div class="container mx-auto flex justify-between items-center">
-        <h1 class="text-2xl font-bold text-white">Delta Tools Admin Panel</h1>
-        <button
-          @click="handleLogout"
-          class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
-        >
+    <header class="admin-bar">
+      <div class="container mx-auto px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-3">
+        <router-link to="/" class="flex items-center gap-3">
+          <img src="/img/deltatoolslogo.png" alt="Delta Tools" class="h-12 w-auto" />
+          <h1 class="text-2xl font-black uppercase leading-none">Admin panel</h1>
+        </router-link>
+        <nav class="admin-nav">
+          <a href="#akcija" @click.prevent="goTo('akcija')">Akcija</a>
+          <a href="#kategorije" @click.prevent="goTo('kategorije')">Kategorije</a>
+          <a href="#novi-proizvod" @click.prevent="goTo('novi-proizvod')">Novi proizvod</a>
+          <a href="#proizvodi" @click.prevent="goTo('proizvodi')">Proizvodi</a>
+          <a href="#glavne" @click.prevent="goTo('glavne')">Glavne kategorije</a>
+        </nav>
+        <button @click="handleLogout" class="btn btn-red !py-2 !text-base">
           Odjavi se
         </button>
       </div>
     </header>
 
-    <div class="container mx-auto p-6">
-      <AkcijaEditor />
+    <div class="container mx-auto px-4 md:px-6 py-8">
+      <div id="akcija" class="scroll-mt-24">
+        <AkcijaEditor />
+      </div>
 
       <!-- Category Management Section -->
-      <div class="bg-gray-800 rounded-xl p-6 mb-8">
-        <h2 class="text-xl font-bold mb-4 text-white">
+      <div id="kategorije" class="panel">
+        <h2 class="panel-title">
           Upravljanje kategorijama
         </h2>
 
         <div class="grid md:grid-cols-4 gap-6">
           <!-- Add Main Category -->
           <div class="space-y-4">
-            <h3 class="text-lg font-semibold text-yellow-400">
+            <h3 class="panel-sub">
               Dodaj glavnu kategoriju
             </h3>
             <form @submit.prevent="handleAddMainCategory" class="space-y-3">
@@ -33,20 +42,20 @@
                 v-model="newMainCategory.name"
                 type="text"
                 placeholder="Naziv kategorije (npr. Alati)"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               />
               <input
                 v-model="newMainCategory.key"
                 type="text"
                 placeholder="Ključ (npr. alati)"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               />
               <button
                 type="submit"
                 :disabled="addingCategory"
-                class="w-full py-2 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition disabled:opacity-50"
+                class="btn w-full"
               >
                 {{
                   addingCategory ? "Dodavanje..." : "Dodaj glavnu kategoriju"
@@ -68,13 +77,13 @@
 
           <!-- Add Subcategory for Main Category -->
           <div class="space-y-4">
-            <h3 class="text-lg font-semibold text-yellow-400">
+            <h3 class="panel-sub">
               Dodaj potkategoriju
             </h3>
             <form @submit.prevent="handleAddSubcategory" class="space-y-3">
               <select
                 v-model="newSubcategory.mainCategoryKey"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               >
                 <option value="">Izaberite glavnu kategoriju</option>
@@ -90,13 +99,13 @@
                 v-model="newSubcategory.name"
                 type="text"
                 placeholder="Naziv potkategorije (npr. Četke i Valjci)"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               />
               <button
                 type="submit"
                 :disabled="addingCategory"
-                class="w-full py-2 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition disabled:opacity-50"
+                class="btn w-full"
               >
                 {{ addingCategory ? "Dodavanje..." : "Dodaj potkategoriju" }}
               </button>
@@ -116,7 +125,7 @@
 
           <!-- Add Premazi Material -->
           <div class="space-y-4">
-            <h3 class="text-lg font-semibold text-yellow-400">
+            <h3 class="panel-sub">
               Dodaj materijal premaza
             </h3>
             <form @submit.prevent="handleAddPremaziMaterial" class="space-y-3">
@@ -124,20 +133,20 @@
                 v-model="newPremaziMaterial.name"
                 type="text"
                 placeholder="Naziv materijala"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               />
               <input
                 v-model="newPremaziMaterial.key"
                 type="text"
                 placeholder="Ključ (npr. metal, drvo)"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               />
               <button
                 type="submit"
                 :disabled="addingCategory"
-                class="w-full py-2 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition disabled:opacity-50"
+                class="btn w-full"
               >
                 {{ addingCategory ? "Dodavanje..." : "Dodaj materijal" }}
               </button>
@@ -157,7 +166,7 @@
 
           <!-- Add Premazi Subcategory -->
           <div class="space-y-4">
-            <h3 class="text-lg font-semibold text-yellow-400">
+            <h3 class="panel-sub">
               Dodaj potkategoriju premaza
             </h3>
             <form
@@ -166,7 +175,7 @@
             >
               <select
                 v-model="newPremaziSubcategory.materialKey"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               >
                 <option value="">Izaberite materijal</option>
@@ -182,20 +191,20 @@
                 v-model="newPremaziSubcategory.name"
                 type="text"
                 placeholder="Naziv potkategorije"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               />
               <input
                 v-model="newPremaziSubcategory.key"
                 type="text"
                 placeholder="Ključ potkategorije"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               />
               <button
                 type="submit"
                 :disabled="addingCategory"
-                class="w-full py-2 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition disabled:opacity-50"
+                class="btn w-full"
               >
                 {{ addingCategory ? "Dodavanje..." : "Dodaj potkategoriju" }}
               </button>
@@ -216,19 +225,19 @@
       </div>
 
       <!-- Add Product Section -->
-      <div class="bg-gray-800 rounded-xl p-6 mb-8">
-        <h2 class="text-xl font-bold mb-4 text-white">Dodaj novi proizvod</h2>
+      <div id="novi-proizvod" class="panel">
+        <h2 class="panel-title">Dodaj novi proizvod</h2>
 
         <form @submit.prevent="handleAddProduct" class="space-y-4">
           <!-- Product Type Selection -->
           <div>
-            <label for="product-type" class="block mb-1 text-white"
+            <label for="product-type" class="field-label"
               >Tip proizvoda</label
             >
             <select
               id="product-type"
               v-model="form.productType"
-              class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+              class="field"
               required
             >
               <option value="">Izaberite tip proizvoda</option>
@@ -249,13 +258,13 @@
             class="space-y-4"
           >
             <div>
-              <label for="category" class="block mb-1 text-white"
+              <label for="category" class="field-label"
                 >Kategorija</label
               >
               <select
                 id="category"
                 v-model="form.alatiCategory"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               >
                 <option value="">Izaberite kategoriju</option>
@@ -274,84 +283,84 @@
             <!-- Alati Form Fields -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label for="naziv" class="block mb-1 text-white">Naziv</label>
+                <label for="naziv" class="field-label">Naziv</label>
                 <input
                   id="naziv"
                   v-model="form.alati.naziv"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="dimenzije" class="block mb-1 text-white"
+                <label for="dimenzije" class="field-label"
                   >Dimenzije</label
                 >
                 <input
                   id="dimenzije"
                   v-model="form.alati.dimenzije"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="jedinica_mere" class="block mb-1 text-white"
+                <label for="jedinica_mere" class="field-label"
                   >Jedinica mere</label
                 >
                 <input
                   id="jedinica_mere"
                   v-model="form.alati.jedinica_mere"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="kolicina_u_pakovanju" class="block mb-1 text-white"
+                <label for="kolicina_u_pakovanju" class="field-label"
                   >Količina u pakovanju</label
                 >
                 <input
                   id="kolicina_u_pakovanju"
                   v-model="form.alati.kolicina_u_pakovanju"
                   type="number"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="transportno_pakovanje" class="block mb-1 text-white"
+                <label for="transportno_pakovanje" class="field-label"
                   >Transportno pakovanje</label
                 >
                 <input
                   id="transportno_pakovanje"
                   v-model="form.alati.transportno_pakovanje"
                   type="number"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="sifra_artikla" class="block mb-1 text-white"
+                <label for="sifra_artikla" class="field-label"
                   >Šifra artikla</label
                 >
                 <input
                   id="sifra_artikla"
                   v-model="form.alati.sifra_artikla"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div class="md:col-span-2">
-                <label for="slika" class="block mb-1 text-white"
+                <label for="slika" class="field-label"
                   >Slika (putanja ili URL)</label
                 >
                 <input
                   id="slika"
                   v-model="form.alati.slika"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                 />
               </div>
             </div>
@@ -360,13 +369,13 @@
           <!-- Premazi Form -->
           <div v-if="form.productType === 'premazi'" class="space-y-4">
             <div>
-              <label for="premazi-category" class="block mb-1 text-white"
+              <label for="premazi-category" class="field-label"
                 >Tip premaza</label
               >
               <select
                 id="premazi-category"
                 v-model="form.premaziCategory"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               >
                 <option value="">Izaberite tip premaza</option>
@@ -381,13 +390,13 @@
             </div>
 
             <div v-if="form.premaziCategory">
-              <label for="premazi-subcategory" class="block mb-1 text-white"
+              <label for="premazi-subcategory" class="field-label"
                 >Kategorija premaza</label
               >
               <select
                 id="premazi-subcategory"
                 v-model="form.premaziSubcategory"
-                class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                class="field"
                 required
               >
                 <option value="">Izaberite kategoriju</option>
@@ -407,86 +416,86 @@
               class="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               <div>
-                <label for="premaz-naziv" class="block mb-1 text-white"
+                <label for="premaz-naziv" class="field-label"
                   >Naziv</label
                 >
                 <input
                   id="premaz-naziv"
                   v-model="form.premazi.naziv"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="premaz-tip" class="block mb-1 text-white"
+                <label for="premaz-tip" class="field-label"
                   >Tip</label
                 >
                 <input
                   id="premaz-tip"
                   v-model="form.premazi.tip"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="premaz-boja" class="block mb-1 text-white"
+                <label for="premaz-boja" class="field-label"
                   >Boja</label
                 >
                 <input
                   id="premaz-boja"
                   v-model="form.premazi.boja"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   required
                 />
               </div>
               <div>
-                <label for="premaz-temperatura" class="block mb-1 text-white"
+                <label for="premaz-temperatura" class="field-label"
                   >Temperatura (opciono)</label
                 >
                 <input
                   id="premaz-temperatura"
                   v-model="form.premazi.temperatura"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   placeholder="npr. do 350°C"
                 />
               </div>
               <div class="md:col-span-2">
-                <label for="premaz-svojstva" class="block mb-1 text-white"
+                <label for="premaz-svojstva" class="field-label"
                   >Svojstva (razdvojite zarezom)</label
                 >
                 <textarea
                   id="premaz-svojstva"
                   v-model="form.premazi.svojstva"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   rows="3"
                   placeholder="npr. Otpornost na koroziju, Dobra pokrivnost, Brzo sušenje"
                 ></textarea>
               </div>
               <div class="md:col-span-2">
-                <label for="premaz-primenjuje-se" class="block mb-1 text-white"
+                <label for="premaz-primenjuje-se" class="field-label"
                   >Primenjuje se (razdvojite zarezom)</label
                 >
                 <textarea
                   id="premaz-primenjuje-se"
                   v-model="form.premazi.primenjuje_se"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                   rows="3"
                   placeholder="npr. Metalne konstrukcije, Mašine, Oprema"
                 ></textarea>
               </div>
               <div class="md:col-span-2">
-                <label for="premaz-slika" class="block mb-1 text-white"
+                <label for="premaz-slika" class="field-label"
                   >Slika (putanja ili URL)</label
                 >
                 <input
                   id="premaz-slika"
                   v-model="form.premazi.slika"
                   type="text"
-                  class="w-full px-4 py-2 rounded-lg bg-gray-100 text-gray-900"
+                  class="field"
                 />
               </div>
             </div>
@@ -496,7 +505,7 @@
             <button
               type="submit"
               :disabled="productsStore.loading"
-              class="w-full py-2 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition disabled:opacity-50"
+              class="btn w-full"
             >
               {{ productsStore.loading ? "Dodavanje..." : "Dodaj proizvod" }}
             </button>
@@ -509,8 +518,8 @@
       </div>
 
       <!-- Products List -->
-      <div class="bg-gray-800 rounded-xl p-6">
-        <h2 class="text-xl font-bold mb-4 text-white">
+      <div id="proizvodi" class="panel">
+        <h2 class="panel-title">
           Upravljanje proizvodima
         </h2>
 
@@ -530,7 +539,7 @@
             class="mb-8"
           >
             <div v-if="productsStore.products?.[mainCat.key]">
-              <h3 class="text-2xl font-bold mb-4 text-yellow-400">
+              <h3 class="text-3xl font-black uppercase mb-4 text-yellow-300">
                 {{ mainCat.name }}
               </h3>
 
@@ -539,15 +548,15 @@
                   mainCat.key
                 ]"
                 :key="categoryIndex"
-                class="bg-gray-700 rounded-lg p-4 mb-4"
+                class="border border-white/10 bg-black/25 p-4 mb-4"
               >
                 <div class="flex justify-between items-center mb-3">
-                  <h4 class="text-lg font-semibold text-yellow-400">
+                  <h4 class="panel-sub">
                     {{ category.kategorija }}
                   </h4>
                   <button
                     @click="handleDeleteSubcategory(mainCat.key, categoryIndex)"
-                    class="text-red-500 hover:text-red-400 text-sm font-medium"
+                    class="link-delete"
                   >
                     Obriši kategoriju
                   </button>
@@ -559,15 +568,15 @@
                   <div
                     v-for="product in category.artikli"
                     :key="product.id"
-                    class="bg-gray-600 rounded-lg p-4"
+                    class="bg-white/5 border-l-4 border-white/20 hover:border-yellow-300 transition-colors p-4"
                   >
-                    <div class="flex justify-between items-start mb-2">
+                    <div class="flex justify-between items-start gap-3 mb-2">
                       <h5 class="font-medium text-white">
                         {{ product.naziv }}
                       </h5>
                       <button
                         @click="handleDeleteProduct(mainCat.key, product.id)"
-                        class="text-red-500 hover:text-red-400 text-sm"
+                        class="link-delete"
                       >
                         Obriši
                       </button>
@@ -590,12 +599,12 @@
 
           <!-- Premazi Products -->
           <div v-if="productsStore.products?.premazi" class="mb-8">
-            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Premazi</h3>
+            <h3 class="text-3xl font-black uppercase mb-4 text-yellow-300">Premazi</h3>
 
             <div
               v-for="(material, materialKey) in productsStore.products.premazi"
               :key="materialKey"
-              class="bg-gray-700 rounded-lg p-4 mb-4"
+              class="border border-white/10 bg-black/25 p-4 mb-4"
             >
               <h4 class="text-lg font-semibold mb-3 text-yellow-400">
                 {{ materialKey.charAt(0).toUpperCase() + materialKey.slice(1) }}
@@ -616,15 +625,15 @@
                   <div
                     v-for="product in category.proizvodi"
                     :key="product.id"
-                    class="bg-gray-600 rounded-lg p-4"
+                    class="bg-white/5 border-l-4 border-white/20 hover:border-yellow-300 transition-colors p-4"
                   >
-                    <div class="flex justify-between items-start mb-2">
+                    <div class="flex justify-between items-start gap-3 mb-2">
                       <h6 class="font-medium text-white">
                         {{ product.naziv }}
                       </h6>
                       <button
                         @click="handleDeleteProduct('premazi', product.id)"
-                        class="text-red-500 hover:text-red-400 text-sm"
+                        class="link-delete"
                       >
                         Obriši
                       </button>
@@ -645,18 +654,18 @@
       </div>
 
       <!-- Main Categories List -->
-      <div class="bg-gray-800 rounded-xl p-6 mb-8">
-        <h2 class="text-xl font-bold mb-4 text-white">Glavne kategorije</h2>
+      <div id="glavne" class="panel">
+        <h2 class="panel-title">Glavne kategorije</h2>
         <ul>
           <li
             v-for="category in mainCategories"
             :key="category.key"
-            class="text-white mb-2"
+            class="flex justify-between items-center gap-3 py-2 border-b border-white/10"
           >
             {{ category.name }}
             <button
               @click="deleteMainCategory(category)"
-              class="text-red-500 hover:text-red-400 ml-2"
+              class="link-delete"
             >
               Obriši
             </button>
@@ -936,6 +945,11 @@ async function handleAddPremaziSubcategory() {
   addingCategory.value = false;
 }
 
+// Header shortcuts to the panels
+function goTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
 async function handleLogout() {
   await authStore.logout();
   router.push("/admin/login");
@@ -1015,3 +1029,35 @@ async function handleDeleteSubcategory(mainCategoryKey, categoryIndex) {
   }
 }
 </script>
+
+<style scoped>
+.admin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--graphite);
+  border-bottom: 3px solid var(--red);
+}
+.admin-nav {
+  display: flex;
+  gap: 1.5rem;
+  order: 3;
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.admin-nav a:hover {
+  color: var(--yellow);
+}
+@media (min-width: 1024px) {
+  .admin-nav {
+    order: 0;
+    width: auto;
+  }
+}
+</style>

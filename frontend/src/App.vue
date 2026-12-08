@@ -3,40 +3,21 @@
     <!-- Navigation -->
     <nav
       v-if="route.path !== '/admin/dashboard'"
-      class="navbar fixed w-full top-0 z-50 transition-all duration-300"
-      :class="{
-        'navbar-hero': isHeroSection,
-        'navbar-scrolled': !isHeroSection,
-      }"
+      class="navbar fixed w-full top-0 z-50"
+      :class="{ 'navbar-scrolled': isScrolled }"
     >
-      <div
-        class="container mx-auto flex items-center justify-between py-4"
-        style="
-          height: 100px;
-          padding-left: 0;
-          padding-right: 1rem;
-          overflow: visible;
-        "
-      >
-        <a
-          href="/"
-          @click.prevent="router.push('/')"
-          class="flex items-center logo-link mr-auto"
-        >
+      <div class="navbar-inner container mx-auto px-4 md:px-6">
+        <a href="/" @click.prevent="router.push('/')" class="logo-link">
           <img
-            src="\img\LOGO_DETA_TOOLS-removebg-preview.png"
+            src="/img/deltatoolslogo.png"
             alt="Delta Tools Logo - Profesionalni alati za farbanje i građevinske radove u Bosni i Hercegovini"
-            class="cursor-pointer object-contain logo-large"
-            @error="handleLogoError"
           />
         </a>
-        <ul
-          class="desktop-menu hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2"
-        >
-          <li class="relative group">
+        <ul class="desktop-menu hidden md:flex">
+          <li class="group">
             <a
               href="#"
-              class="hover:text-gray-600 transition-colors duration-300 font-medium flex items-center"
+              class="nav-link"
               @mouseenter="openDropdown()"
               @mouseleave="closeDropdown()"
             >
@@ -58,7 +39,7 @@
             <div
               v-if="isDropdownOpen"
               ref="dropdownWrapper"
-              class="dropdown-menu fixed md:absolute left-0 md:left-auto mt-2 rounded-lg shadow-lg opacity-100 visible transition-all duration-300 transform origin-top scale-100 z-50 flex"
+              class="dropdown-menu fixed md:absolute z-50 flex"
               @mouseenter="keepDropdownOpen()"
               @mouseleave="closeDropdown()"
               :style="dropdownMenuStyle"
@@ -66,7 +47,7 @@
               <!-- Main categories - Alati -->
               <div class="w-56">
                 <div
-                  class="font-bold px-4 py-2 cursor-pointer hover:bg-gray-100"
+                  class="menu-main"
                   @mouseenter="
                     activeSubmenu = 'alati';
                     keepDropdownOpen();
@@ -85,7 +66,7 @@
                 <div
                   v-for="mainCat in dynamicMainCategories"
                   :key="mainCat.key"
-                  class="font-bold px-4 py-2 cursor-pointer hover:bg-gray-100"
+                  class="menu-main"
                   @mouseenter="
                     activeSubmenu = mainCat.key;
                     keepDropdownOpen();
@@ -102,7 +83,7 @@
 
                 <!-- Premazi -->
                 <div
-                  class="font-bold px-4 py-2 cursor-pointer hover:bg-gray-100"
+                  class="menu-main"
                   @mouseenter="
                     activeSubmenu = 'premazi';
                     keepDropdownOpen();
@@ -121,7 +102,7 @@
               <!-- Alati subcategories side menu -->
               <div
                 v-if="activeSubmenu === 'alati'"
-                class="bg-white rounded-lg shadow-lg z-50 flex"
+                class="submenu flex"
                 @mouseenter="
                   keepDropdownOpen();
                   activeSubmenu = 'alati';
@@ -144,7 +125,7 @@
                     <a
                       href="#"
                       @click.prevent="handleProductFilter('alati', cat.index)"
-                      class="block px-4 py-2 hover:bg-gray-100 transition-colors duration-300"
+                      class="menu-item"
                     >
                       {{ cat.name }}
                     </a>
@@ -159,7 +140,7 @@
                   activeSubmenu !== 'alati' &&
                   activeSubmenu !== 'premazi'
                 "
-                class="bg-white rounded-lg shadow-lg z-50 flex"
+                class="submenu flex"
                 @mouseenter="keepDropdownOpen()"
                 @mouseleave="
                   setTimeout(() => {
@@ -181,7 +162,7 @@
                       @click.prevent="
                         handleProductFilter(activeSubmenu, cat.index)
                       "
-                      class="block px-4 py-2 hover:bg-gray-100 transition-colors duration-300"
+                      class="menu-item"
                     >
                       {{ cat.name }}
                     </a>
@@ -192,7 +173,7 @@
               <!-- Premazi main categories and subcategories side menu -->
               <div
                 v-if="activeSubmenu === 'premazi'"
-                class="flex bg-white rounded-lg shadow-lg z-50"
+                class="submenu flex"
                 @mouseenter="
                   keepDropdownOpen();
                   activeSubmenu = 'premazi';
@@ -221,7 +202,7 @@
                         }, 100)
                       "
                       @click.prevent="handleProductFilter('premazi', cat.key)"
-                      class="block px-4 py-2 hover:bg-gray-100 transition-colors duration-300"
+                      class="menu-item"
                     >
                       {{ cat.name }}
                       <span class="float-right">&rsaquo;</span>
@@ -230,7 +211,7 @@
                 </div>
                 <div
                   v-if="showPremaziSubSub"
-                  class="w-56 bg-white rounded-lg shadow-lg z-50"
+                  class="submenu w-56"
                   @mouseenter="
                     keepDropdownOpen();
                     showPremaziSubSub = showPremaziSubSub;
@@ -254,7 +235,7 @@
                           sub.key
                         )
                       "
-                      class="block px-4 py-2 hover:bg-gray-100 transition-colors duration-300"
+                      class="menu-item"
                     >
                       {{ sub.name }}
                     </a>
@@ -267,7 +248,7 @@
             <a
               href="#"
               @click.prevent="handleNavClick('about')"
-              class="hover:text-gray-600 transition-colors duration-300 font-medium"
+              class="nav-link"
               >O nama</a
             >
           </li>
@@ -275,7 +256,7 @@
             <a
               href="#"
               @click.prevent="handleNavClick('features')"
-              class="hover:text-gray-600 transition-colors duration-300 font-medium"
+              class="nav-link"
               >Funkcije</a
             >
           </li>
@@ -285,17 +266,24 @@
             <a
               href="#"
               @click.prevent="handleNavClick('contact')"
-              class="hover:text-gray-600 transition-colors duration-300 font-medium"
+              class="nav-link"
               >Kontakt</a
             >
           </li>
         </ul>
         <div class="md:hidden flex items-center">
-          <div class="hamburger" @click="toggleMobileMenu">
+          <button
+            type="button"
+            class="hamburger"
+            :class="{ active: mobileMenuOpen }"
+            :aria-expanded="mobileMenuOpen"
+            aria-label="Meni"
+            @click="toggleMobileMenu"
+          >
             <span></span>
             <span></span>
             <span></span>
-          </div>
+          </button>
         </div>
       </div>
       <a
@@ -307,7 +295,7 @@
       >
         <div class="action-marquee">
           <span v-for="n in 24" :key="n" class="action-item">
-            🔥 AKCIJA <span class="action-sep">•</span>
+            AKCIJA <span class="action-sep">▲</span>
           </span>
         </div>
       </a>
@@ -345,7 +333,7 @@
 
                 <a
                   href="#"
-                  class="text-sm lowercase text-gray-500"
+                  class="show-all"
                   @click.prevent="
                     handleProductFilter('alati');
                     closeMobileMenu();
@@ -389,7 +377,7 @@
 
                 <a
                   href="#"
-                  class="text-sm lowercase text-gray-500"
+                  class="show-all"
                   @click.prevent="
                     handleProductFilter('premazi');
                     closeMobileMenu();
@@ -449,7 +437,6 @@
           <a
             href="#"
             @click.prevent="handleNavClick('features')"
-            class="hover:text-gray-600 transition-colors duration-300 font-medium"
             >Funkcije</a
           >
         </li>
@@ -491,9 +478,7 @@ const productsStore = useProductsStore();
 const mobileMenuOpen = ref(false);
 const mobileProductsOpen = ref(false);
 const mobileActiveMain = ref(null);
-const isHeroSection = ref(true);
-const navbar = ref(null);
-let lastScrollY = 0;
+const isScrolled = ref(false);
 
 // Dropdown state
 const isDropdownOpen = ref(false);
@@ -529,30 +514,7 @@ function closeMobileMenu() {
 }
 
 function handleScroll() {
-  const currentScrollY = window.scrollY;
-  if (currentScrollY > lastScrollY) {
-    navbar.value.style.transform = "translateY(-100%)";
-  } else {
-    navbar.value.style.transform = "translateY(0)";
-  }
-  lastScrollY = currentScrollY;
-
-  const heroSection = document.querySelector("header");
-  const partnersSection = document.querySelector(
-    ".bg-gradient-to-r.from-gray-900.to-black"
-  );
-
-  if (heroSection && currentScrollY < heroSection.offsetHeight) {
-    isHeroSection.value = true;
-  } else if (
-    partnersSection &&
-    currentScrollY >= partnersSection.offsetTop - 100 &&
-    currentScrollY <= partnersSection.offsetTop + partnersSection.offsetHeight
-  ) {
-    isHeroSection.value = true;
-  } else {
-    isHeroSection.value = false;
-  }
+  isScrolled.value = window.scrollY > 24;
 }
 
 function scrollToSection(sectionId) {
@@ -686,245 +648,198 @@ function chunkArray(array, size) {
 </script>
 
 <style>
-body {
-  font-family: "Inter", sans-serif;
-  background-color: #ffffff;
-  color: #333;
-}
-
 .navbar {
-  background: #ffffff;
-  border-bottom: 2px solid #333;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: visible;
+  background: var(--grain), var(--graphite);
+  color: var(--plaster-2);
+  border-bottom: 3px solid var(--red);
+  transition: box-shadow 0.3s ease;
 }
 
-.navbar a {
-  color: #333;
-  transition: all 0.3s ease;
+.navbar-scrolled {
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-inner {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: calc(var(--header-h) - 3px);
 }
 
-.navbar a:not(.kontakt-btn):not(.logo-link)::after {
+.logo-link img {
+  display: block;
+  height: 4.25rem;
+  width: auto;
+  transition: transform 0.25s ease;
+}
+
+.logo-link:hover img {
+  transform: scale(1.05);
+}
+
+.desktop-menu {
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-link::after {
   content: "";
   position: absolute;
-  bottom: -4px;
   left: 0;
-  width: 0;
-  height: 2px;
-  background: #333;
-  transition: width 0.3s ease;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 
-.navbar a:not(.kontakt-btn):not(.logo-link):hover::after {
-  width: 100%;
+.nav-link:hover::after {
+  transform: scaleX(1);
 }
 
-.navbar a:hover {
-  color: #333;
-}
-
-.navbar a.action-line {
+/* Sale strip */
+.action-line {
   display: block;
   overflow: hidden;
   white-space: nowrap;
-  background: linear-gradient(90deg, #c0392b, #e74c3c, #c0392b);
-  background-size: 200% 100%;
-  animation: actionGlow 3s linear infinite;
+  background: var(--red);
   color: #fff;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  font-size: 0.9rem;
-  padding: 0.35rem 0;
-  cursor: pointer;
+  border-top: 2px solid var(--graphite);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  padding: 0.2rem 0;
 }
 
-.navbar a.action-line::after {
-  display: none;
-}
-
-.navbar a.action-line:hover {
-  color: #ffeb3b;
+.action-line:hover {
+  background: var(--yellow);
+  color: var(--graphite);
 }
 
 .action-marquee {
   display: inline-block;
-  animation: actionScroll 18s linear infinite;
+  animation: actionScroll 22s linear infinite;
 }
 
 .action-item {
   display: inline-block;
-  padding: 0 1.25rem;
-  animation: actionPulse 1.2s ease-in-out infinite;
+  padding: 0 1rem;
 }
 
 .action-sep {
-  margin-left: 2.5rem;
-  opacity: 0.7;
+  display: inline-block;
+  margin-left: 2rem;
+  font-size: 0.7em;
+  color: var(--yellow);
+  animation: actionSpin 2.4s ease-in-out infinite;
+}
+
+.action-line:hover .action-sep {
+  color: var(--red);
 }
 
 @keyframes actionScroll {
-  from {
-    transform: translateX(0);
-  }
   to {
     transform: translateX(-50%);
   }
 }
 
-@keyframes actionGlow {
-  from {
-    background-position: 0% 0;
-  }
-  to {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes actionPulse {
+@keyframes actionSpin {
   0%,
+  60% {
+    transform: rotate(0);
+  }
   100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.12);
+    transform: rotate(360deg);
   }
 }
 
-.kontakt-btn {
-  background: #333 !important;
-  color: #ffffff !important;
-}
-
-.kontakt-btn:hover {
-  background: #555 !important;
-}
-
-.kontakt-btn::after {
-  display: none !important;
-}
-
-.logo-link {
-  display: flex;
-  align-items: center;
-  margin-left: -4rem;
-  padding-left: 0;
-}
-
-.logo-link::after {
-  content: none !important;
-}
-
-.logo-link {
-  overflow: visible;
-  position: relative;
-  z-index: 10;
-}
-
-.logo-link img {
-  height: 4rem;
-  max-height: 4rem;
-  width: auto;
-}
-
-.logo-large {
-  height: 220px !important;
-  max-height: 340px !important;
-  width: auto !important;
-  margin-top: -82px;
-  margin-bottom: -108px;
-  position: relative;
-  z-index: 10;
-}
-
-.navbar-hero {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 2px solid #333;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.navbar-hero a {
-  color: #333;
-  transition: all 0.3s ease;
-}
-
-.navbar-hero a:hover {
-  color: #333;
-}
-
-.navbar-scrolled {
-  background: #ffffff;
-  border-bottom: 2px solid #333;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
+/* Dropdown */
 .dropdown-menu {
-  background: #ffffff;
-  border: 2px solid #333;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-  animation: dropdownSlide 0.3s ease;
+  top: 100%;
+  right: 1.5rem;
+  max-width: calc(100vw - 3rem);
+  background: var(--plaster-2);
+  color: var(--ink);
+  border: 2px solid var(--graphite);
+  border-top: 6px solid var(--yellow);
+  box-shadow: 10px 10px 0 rgba(21, 26, 24, 0.35);
+  animation: dropdownSlide 0.2s ease;
+}
+
+.submenu {
+  background: var(--plaster-2);
+  border-left: 1px solid var(--line);
+}
+
+.menu-main,
+.menu-item {
+  display: block;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, padding-left 0.15s;
+}
+
+.menu-main {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.menu-item {
+  font-size: 0.95rem;
+}
+
+.menu-main:hover,
+.menu-item:hover {
+  background: var(--graphite);
+  color: var(--yellow);
+  padding-left: 1.35rem;
 }
 
 @keyframes dropdownSlide {
   from {
     opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(-8px);
   }
 }
 
-.dropdown-menu a {
-  color: #333;
-  border-bottom: 1px solid #e5e7eb;
-  transition: all 0.3s ease;
-}
-
-.dropdown-menu a:last-child {
-  border-bottom: none;
-}
-
-.dropdown-menu a:hover {
-  background: #f9fafb;
-  color: #333;
-  padding-left: 20px;
-}
-
-.dropdown-menu .font-bold {
-  transition: all 0.3s ease;
-}
-
-.dropdown-menu .font-bold:hover {
-  padding-left: 20px;
-  background: #f9fafb;
-}
-
+/* Mobile */
 .hamburger {
-  display: none;
+  display: flex;
   flex-direction: column;
-  cursor: pointer;
-  padding: 5px;
+  gap: 6px;
+  padding: 10px 6px;
 }
 
 .hamburger span {
-  width: 25px;
+  width: 30px;
   height: 3px;
-  background: #333;
-  margin: 3px 0;
-  transition: 0.3s;
-  border-radius: 2px;
-}
-
-.navbar-hero .hamburger span {
-  background: #333;
+  background: var(--yellow);
+  transition: transform 0.25s, opacity 0.25s;
 }
 
 .hamburger.active span:nth-child(1) {
-  transform: rotate(-45deg) translate(-5px, 6px);
+  transform: translateY(9px) rotate(45deg);
 }
 
 .hamburger.active span:nth-child(2) {
@@ -932,76 +847,72 @@ body {
 }
 
 .hamburger.active span:nth-child(3) {
-  transform: rotate(45deg) translate(-5px, -6px);
+  transform: translateY(-9px) rotate(-45deg);
 }
 
 .mobile-menu {
   position: fixed;
-  top: 100px;
+  top: var(--header-h);
   left: 0;
   right: 0;
   bottom: 0;
-  background: #ffffff;
   z-index: 40;
-  transform: translateX(-100%);
-  transition: transform 0.3s ease;
   overflow-y: auto;
-  max-height: calc(100vh - 100px);
+  background: var(--grain), var(--graphite);
+  color: var(--plaster-2);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
 }
 
 .mobile-menu.active {
   transform: translateX(0);
+  visibility: visible;
 }
 
-.mobile-menu ul {
-  list-style: none;
-  padding: 20px 0;
-  margin: 0;
+/* Leaves room for the sale strip, which sits under the header */
+.mobile-menu > ul {
+  padding: 2.75rem 0 2rem;
 }
 
 .mobile-menu li {
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--graphite-3);
 }
 
 .mobile-menu a,
 .mobile-menu button {
   display: block;
-  padding: 20px;
-  color: #333;
-  text-decoration: none;
-  font-size: 18px;
-  transition: all 0.3s ease;
-  background: transparent;
-  border: none;
   width: 100%;
+  padding: 1rem 1.25rem;
   text-align: left;
-  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.mobile-menu > ul > li > a,
+.mobile-menu > ul > li > button {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .mobile-menu a:hover,
 .mobile-menu button:hover {
-  background: #f9fafb;
-  color: #555;
+  color: var(--yellow);
 }
 
-@media (max-width: 768px) {
-  .hamburger {
-    display: flex;
-    margin-right: 1rem;
-  }
+.mobile-menu a.show-all {
+  width: auto;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
 
-  .desktop-menu {
+@media (min-width: 768px) {
+  .mobile-menu {
     display: none;
-  }
-
-  .logo-link {
-    margin-right: auto;
-    margin-left: -6.5rem;
-  }
-
-  .navbar .container {
-    padding-left: 0 !important;
-    padding-right: 0.5rem !important;
   }
 }
 </style>

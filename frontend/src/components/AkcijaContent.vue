@@ -31,32 +31,37 @@ defineProps({
   margin: 0 auto;
 }
 .akcija-title {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: #c0392b;
-  margin-bottom: 1rem;
-  text-align: center;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--red);
+  padding: 1.5rem 1.75rem 1.25rem;
+  border-bottom: 12px solid var(--yellow);
+  margin-bottom: 1.75rem;
+  overflow-wrap: anywhere;
 }
 .akcija-text {
   white-space: pre-line;
-  text-align: center;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   line-height: 1.7;
-  margin-bottom: 1.5rem;
-  color: inherit;
+  margin-bottom: 2rem;
+  max-width: 48rem;
 }
 .akcija-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.25rem;
 }
 .akcija-img {
   width: 100%;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  background: #fff;
+  border: 2px solid var(--graphite);
+  box-shadow: 8px 8px 0 var(--graphite);
 }
 .akcija-empty {
   text-align: center;
-  color: #888;
+  color: var(--muted);
 }
 </style>

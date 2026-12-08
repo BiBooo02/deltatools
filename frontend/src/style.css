@@ -2,11 +2,385 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Delta Tools — "radionica" design system
+   Colors come from the logo (red + yellow) on workshop graphite and plaster.
+   ========================================================================== */
+:root {
+  --graphite: #151a18;
+  --graphite-2: #1f2623;
+  --graphite-3: #2c3531;
+  --plaster: #e9e4d8;
+  --plaster-2: #f5f2ea;
+  --line: #c9c1ae;
+  --ink: #151a18;
+  --muted: #55584f;
+  --red: #d81f17;
+  --red-dark: #a9140e;
+  --yellow: #ffdd00;
+  --net: #1e6b55; /* scaffold-net green */
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Familjen Grotesk", sans-serif;
+  --font-mono: "Martian Mono", monospace;
+
+  --header-h: 5.5rem;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: var(--grain), var(--plaster);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--graphite);
+}
+
+@layer components {
+  /* ---------- Type ---------- */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.92;
+  }
+  .title-xl {
+    @apply display;
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+  }
+  .title-lg {
+    @apply display;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2.25rem;
+    height: 0.6rem;
+    background: linear-gradient(
+      90deg,
+      var(--red) 0 50%,
+      var(--yellow) 50% 100%
+    );
+  }
+
+  /* ---------- Surfaces ---------- */
+  .surface-dark {
+    color: var(--plaster-2);
+    background-color: var(--graphite);
+    background-image: var(--grain),
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 180px 180px, 48px 48px, 48px 48px;
+  }
+  .surface-light {
+    background: var(--grain), var(--plaster-2);
+  }
+  .hazard {
+    height: 12px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow) 0 16px,
+      var(--graphite) 16px 32px
+    );
+  }
+
+  /* ---------- Buttons (cut corner, like a sheet-metal tag) ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    background: var(--graphite);
+    color: var(--plaster-2);
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--red);
+    color: #fff;
+  }
+  .btn:focus-visible {
+    outline-offset: -5px;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-yellow {
+    background: var(--yellow);
+    color: var(--graphite);
+  }
+  .btn-red {
+    background: var(--red);
+    color: #fff;
+  }
+  .btn-red:hover:not(:disabled) {
+    background: var(--red-dark);
+  }
+  .btn-light {
+    background: var(--plaster-2);
+    color: var(--graphite);
+  }
+
+  /* ---------- Product catalogue (Products + Premazi) ---------- */
+  .page {
+    min-height: 100vh;
+    padding-top: var(--header-h);
+  }
+  .page-head {
+    padding: 4rem 0 3rem;
+  }
+  .kategorija {
+    margin-bottom: 4rem;
+  }
+  .kategorija > h2 {
+    @apply title-lg;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 3px solid var(--graphite);
+  }
+  .kategorija > h2::before {
+    content: "";
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    background: var(--red);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .artikli {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+  }
+  .proizvod {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .proizvod::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px auto;
+    height: 6px;
+    background: linear-gradient(90deg, var(--red) 0 70%, var(--yellow) 70%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+    z-index: 1;
+  }
+  .proizvod:hover {
+    transform: translate(-3px, -3px);
+    border-color: var(--graphite);
+    box-shadow: 6px 6px 0 var(--graphite);
+  }
+  .proizvod:hover::before {
+    transform: scaleX(1);
+  }
+  .proizvod-slika {
+    height: 240px;
+    padding: 1rem;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .proizvod-slika img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .proizvod-tijelo {
+    flex: 1;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .proizvod-naziv {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+  .spec {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-top: 1px dashed var(--line);
+    font-size: 0.95rem;
+    text-align: right;
+  }
+  .spec > strong {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding-top: 0.2rem;
+  }
+
+  /* ---------- Legal pages ---------- */
+  .legal h1 {
+    @apply title-lg;
+    margin-bottom: 2rem;
+  }
+  .legal h2 {
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .legal a:not(.btn) {
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Admin ---------- */
+  .admin {
+    min-height: 100vh;
+    color: var(--plaster-2);
+  }
+  .panel {
+    position: relative;
+    margin-bottom: 2rem;
+    padding: 1.75rem;
+    background: var(--graphite-2);
+    border: 1px solid var(--graphite-3);
+    border-top: 4px solid var(--yellow);
+    scroll-margin-top: 6rem;
+  }
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .panel-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    line-height: 1.6;
+  }
+  .field {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: var(--plaster-2);
+    color: var(--ink);
+    border: 2px solid transparent;
+    border-radius: 2px;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(255, 221, 0, 0.3);
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    color: #b9bfb9;
+  }
+  .admin .btn,
+  .login-card .btn {
+    background: var(--yellow);
+    color: var(--graphite);
+  }
+  .admin .btn:hover:not(:disabled),
+  .login-card .btn:hover:not(:disabled) {
+    background: #fff;
+    color: var(--graphite);
+  }
+  .admin .btn.btn-red {
+    background: var(--red);
+    color: #fff;
+  }
+  .admin .btn.btn-red:hover:not(:disabled) {
+    background: var(--red-dark);
+    color: #fff;
+  }
+  .link-delete {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ff7a70;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid transparent;
+  }
+  .link-delete:hover {
+    border-color: #ff7a70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

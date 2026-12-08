@@ -1,18 +1,23 @@
 <template>
-  <div class="min-h-screen bg-white pt-20">
-    <div class="container mx-auto px-6 py-12">
-      <div class="text-center mb-12">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-black">
+  <div class="page">
+    <div class="surface-dark">
+      <div class="page-head container mx-auto px-6">
+        <p class="eyebrow mb-4">Katalog</p>
+        <h1 class="title-xl mb-4">
           {{ pageTitle }}
         </h1>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        <p class="text-lg max-w-xl opacity-80">
           {{ pageDescription }}
         </p>
       </div>
+      <div class="hazard"></div>
+    </div>
 
-      <div v-if="loading" class="text-center text-black">
+    <div class="container mx-auto px-6 py-12">
+
+      <div v-if="loading" class="text-center py-12">
         <div
-          class="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto"
+          class="animate-spin rounded-full h-12 w-12 border-b-4 border-red-600 mx-auto"
         ></div>
         <p class="mt-4">Učitavanje proizvoda...</p>
       </div>
@@ -34,7 +39,7 @@
           :key="category.kategorija"
           class="kategorija"
         >
-          <h2 class="text-3xl font-bold mb-8 text-black">
+          <h2>
             {{ category.kategorija }}
           </h2>
 
@@ -42,41 +47,42 @@
             <div
               v-for="product in category.artikli"
               :key="product.id"
-              class="proizvod card-hover"
+              class="proizvod"
             >
               <div
-                class="image-wrapper mb-4 overflow-hidden rounded-lg bg-gray-100"
+                class="proizvod-slika"
               >
                 <img
                   :src="product.slika"
                   :alt="product.naziv"
-                  class="w-full h-full object-contain"
                   @error="handleImageError"
                 />
               </div>
 
-              <h3 class="text-lg font-semibold mb-2 text-black">
+              <div class="proizvod-tijelo">
+              <h3 class="proizvod-naziv">
                 {{ product.naziv }}
               </h3>
 
-              <div class="space-y-2 text-sm text-gray-600">
-                <p>
-                  <strong class="text-black">Dimenzije:</strong>
+              <div>
+                <p class="spec">
+                  <strong>Dimenzije:</strong>
                   {{ product.dimenzije }}
                 </p>
-                <p>
-                  <strong class="text-black">Šifra:</strong>
+                <p class="spec">
+                  <strong>Šifra:</strong>
                   {{ product.sifra_artikla }}
                 </p>
-                <p>
-                  <strong class="text-black">Količina:</strong>
+                <p class="spec">
+                  <strong>Količina:</strong>
                   {{ product.kolicina_u_pakovanju }}
                   {{ product.jedinica_mere }}
                 </p>
-                <p>
-                  <strong class="text-black">Transportno pakovanje:</strong>
+                <p class="spec">
+                  <strong>Transportno pakovanje:</strong>
                   {{ product.transportno_pakovanje }}
                 </p>
+              </div>
               </div>
             </div>
           </div>
@@ -189,106 +195,3 @@ watch(
 );
 </script>
 
-<style scoped>
-.kategorija {
-  padding: 20px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  margin-bottom: 30px;
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.kategorija h2 {
-  border-left: 6px solid #000000;
-  padding-left: 10px;
-  color: #000000;
-  font-size: 24px;
-  margin-bottom: 20px;
-}
-
-.artikli {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-}
-
-.proizvod {
-  background: #ffffff;
-  border: 1px solid #333333;
-  border-radius: 12px;
-  padding: 20px;
-  transition: all 0.3s ease;
-}
-
-.proizvod:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-.proizvod img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.image-wrapper {
-  height: 250px;
-}
-
-.proizvod h3 {
-  margin: 10px 0;
-  font-size: 18px;
-  color: #000000;
-}
-
-.proizvod p {
-  margin: 8px 0;
-  font-size: 14px;
-  color: #6b7280;
-}
-
-.card-hover {
-  transition: all 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-@media (max-width: 768px) {
-  .artikli {
-    grid-template-columns: 1fr;
-  }
-
-  .proizvod {
-    margin-bottom: 1rem;
-  }
-
-  .kategorija {
-    padding: 15px;
-  }
-
-  .kategorija h2 {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .proizvod {
-    padding: 15px;
-  }
-
-  .proizvod h3 {
-    font-size: 16px;
-  }
-
-  .proizvod p {
-    font-size: 13px;
-  }
-}
-</style>
