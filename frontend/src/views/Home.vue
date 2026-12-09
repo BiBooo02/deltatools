@@ -722,7 +722,7 @@ const faqs = ref([
   {
     question: "Kako mogu da naručim proizvode?",
     answer:
-      "Možete nas kontaktirati putem telefona, email-a ili lično u našoj poslovnici. Pružamo brzu dostavu na teritoriji cele zemlje.",
+      "Možete nas kontaktirati putem telefona, email-a ili lično u našoj poslovnici. Pružamo brzu dostavu na teritoriji cijele zemlje.",
     isOpen: false,
   },
   {
