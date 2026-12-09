@@ -545,7 +545,7 @@
             <p class="text-gray-400">
               Profesionalni alati za farbanje, dekorativne i građevinske radove,
               kao i premium premaze za metal i drvo. Kvalitet kojem možete
-              verovati.
+              vjerovati.
             </p>
             <div class="social">
               <a
