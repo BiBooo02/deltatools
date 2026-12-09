@@ -134,8 +134,7 @@
               trgovinske lance. Širok spektar naših proizvoda omogućava optimalnu iskorišćenost 
               materijala korišćenjem odgovarajućeg alata, kako za profesionalce tako i za amatere. 
               Osnova za uspešan rad je pravilan izbor odgovorajućeg valjka, četke, špahtle, gleterice, 
-              kao i kvalitetna zaštita radne površine kvalitetnim folijama i krep trakama. Dozvolite nam <br>
-              da Vam predstavimo Mimont proizvode.
+              kao i kvalitetna zaštita radne površine kvalitetnim folijama i krep trakama. Dozvolite nam da Vam predstavimo Mimont proizvode.
               <br>
               <br>
             </p>
@@ -450,7 +449,7 @@
             </div>
             <h3 class="feature-title">24/7 podrška</h3>
             <p class="opacity-80">
-              Naš tim stručnjaka je uvek tu da vam pomogne sa savetima i
+              Naš tim stručnjaka je uvijek tu da vam pomogne sa savetima i
               rešenjima za vaše projekte.
             </p>
           </div>
