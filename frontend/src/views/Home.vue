@@ -396,7 +396,7 @@
               Vrhunski kvalitet
             </h3>
             <p class="opacity-80">
-              Naši alati su izrađeni od najkvalitetnijih materijala,
+              Naši alati i materijali su izrađeni od najkvalitetnijih materijala,
               osiguravajući dugotrajnost i pouzdanost u svakom projektu.
             </p>
           </div>
@@ -708,7 +708,7 @@ const swatches = [
 
 const faqs = ref([
   {
-    question: "Kako odabrati pravi alat i materijale za moj projekat?",
+    question: "Kako odabrati prave alate i materijal za moj projekat?",
     answer:
       "Naši stručnjaci će vam pomoći da odaberete najbolji alat i materijale za vaš specifičan projekat. Kontaktirajte nas za besplatnu konsultaciju.",
     isOpen: false,
@@ -716,7 +716,7 @@ const faqs = ref([
   {
     question: "Da li premazi sadrže štetne hemikalije?",
     answer:
-      "Svi naši premazi su testirani i odobreni za upotrebu u unutrašnjim prostorima. Koristimo samo visokokvalitetne materijale.",
+      "Svi naši premazi su testirani i odobreni za upotrebu. Koristimo samo visokokvalitetne materijale.",
     isOpen: false,
   },
   {
